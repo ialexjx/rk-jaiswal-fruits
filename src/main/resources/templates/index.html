@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RK &amp; Jaiswal Fruit and Company | देवरिया के ताज़े फल (Est. 2019)</title>
+    <meta name="description" content="RK & Jaiswal Fruit and Company, Barhaj Road, Near Government ITI College, Deoria (Est. 2019). ताज़े, सीज़नल और इंपोर्टेड फल — रिटेल & थोक दोनों। WhatsApp पर तुरंत ऑर्डर करें!">
+
+    <!-- Favicon & Open Graph -->
+    <link rel="icon" type="image/jpeg" th:href="@{/images/rk-logo.jpg}">
+    <link rel="apple-touch-icon" th:href="@{/images/rk-logo.jpg}">
+    <meta property="og:title" content="RK & Jaiswal Fruit and Company — देवरिया (Est. 2019)">
+    <meta property="og:description" content="रिटेल & थोक • सीज़नल व एग्जॉटिक फल • देवरिया, कसया, पडरौना, गोरखपुर, आजमगढ़, दोहरीघाट में डिलीवरी।">
+    <meta property="og:image" th:content="@{/images/hero-fruits.jpg}">
+    <meta name="theme-color" content="#065f46">
+
+    <!-- Fonts: Plus Jakarta Sans + Noto Sans Devanagari + JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['class', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'sans-serif'],
+                        hindi: ['Noto Sans Devanagari', 'Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Orchard Glass Theme -->
+    <link rel="stylesheet" th:href="@{/css/orchard-glass.css}">
+</head>
+<body class="font-hindi antialiased min-h-screen pb-24 md:pb-8">
+
+    <!-- Animated Aurora Ambient Background -->
+    <div class="aurora-bg" aria-hidden="true">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+    </div>
+    <div class="grid-grain" aria-hidden="true"></div>
+
+    <!-- Top Announcement Strip -->
+    <div class="bg-emerald-900 text-amber-50 text-[11px] sm:text-xs py-2 px-3 text-center font-semibold tracking-wide">
+        <span>🥭 2019 से देवरिया का भरोसा &nbsp;•&nbsp; रोज़ाना खुला (No Holiday) &nbsp;•&nbsp; आज के ताज़ा रेट के लिए कॉल/WhatsApp करें: </span>
+        <a th:href="'tel:' + ${shop.phoneRaw}" class="underline decoration-amber-400 underline-offset-2 font-mono text-amber-300 hover:text-white ml-1" th:text="${shop.phoneDisplay}">+91 63866 43860</a>
+    </div>
+
+    <!-- Sticky Orchard Glass Navbar -->
+    <header class="sticky top-3 z-40 max-w-7xl mx-auto px-3 sm:px-6 mt-3">
+        <nav class="orchard-nav rounded-2xl sm:rounded-full px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+            <!-- Brand -->
+            <a href="/" class="flex items-center gap-2.5 min-w-0 group">
+                <img th:src="@{/images/rk-logo.jpg}" alt="RK & Jaiswal Logo" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full object-cover ring-2 ring-amber-400/70 shadow-md shrink-0 group-hover:scale-105 transition-transform">
+                <div class="min-w-0">
+                    <p class="font-extrabold text-sm sm:text-base leading-tight text-primary-theme truncate">RK &amp; Jaiswal</p>
+                    <p class="text-[10px] sm:text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 truncate">Fruit &amp; Company • Est. 2019</p>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden lg:flex items-center gap-1 text-sm font-semibold text-secondary-theme">
+                <a href="#fruits" class="px-3 py-1.5 rounded-full hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">फल देखें</a>
+                <a href="#seasons" class="px-3 py-1.5 rounded-full hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">सीज़न गाइड</a>
+                <a href="#guarantee" class="px-3 py-1.5 rounded-full hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">गारंटी</a>
+                <a href="#delivery" class="px-3 py-1.5 rounded-full hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">डिलीवरी</a>
+                <a href="#contact" class="px-3 py-1.5 rounded-full hover:bg-emerald-500/10 hover:text-emerald-700 dark:hover:text-emerald-300 transition-colors">संपर्क</a>
+                <a href="/owners" class="px-3.5 py-1.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition-colors flex items-center gap-1">
+                    <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                    <span>हमारे मालिक</span>
+                </a>
+            </div>
+
+            <!-- Right Action Controls -->
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button id="sound-toggle-btn" type="button" aria-label="Toggle Pop Sound FX" title="मस्ती साउंड ON/OFF" class="hidden sm:flex p-2 rounded-full bg-subtle-theme border border-theme text-secondary-theme hover:text-primary-theme hover:border-amber-500/40 transition-all cursor-pointer">
+                    <i data-lucide="volume-x" id="sound-off-icon" class="w-4 h-4"></i>
+                    <i data-lucide="volume-2" id="sound-on-icon" class="w-4 h-4 hidden text-emerald-600 dark:text-emerald-400"></i>
+                </button>
+                <button id="theme-toggle-btn" type="button" aria-label="Switch Theme" title="Light / Dark Theme" class="p-2 rounded-full bg-subtle-theme border border-theme text-secondary-theme hover:text-primary-theme hover:border-emerald-500/40 transition-all cursor-pointer">
+                    <i data-lucide="moon" id="theme-moon-icon" class="w-4 h-4"></i>
+                    <i data-lucide="sun" id="theme-sun-icon" class="w-4 h-4 hidden"></i>
+                </button>
+
+                <a href="/owners" class="lg:hidden px-2.5 py-2 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-bold flex items-center gap-1">
+                    <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                    <span class="hidden sm:inline">मालिक</span>
+                </a>
+
+                <button id="open-cart-btn" type="button" class="relative px-3 sm:px-4 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-emerald-950 text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-lg shadow-emerald-900/20 transition-all cursor-pointer">
+                    <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+                    <span class="hidden sm:inline">टोकरी</span>
+                    <span id="cart-count-badge" class="min-w-[20px] h-5 px-1.5 rounded-full bg-amber-400 text-emerald-950 text-[11px] font-mono font-extrabold flex items-center justify-center">0</span>
+                </button>
+
+                <a th:href="'tel:' + ${shop.phoneRaw}" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-extrabold shadow-md transition-all">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+                    <span>कॉल करें</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 space-y-16 sm:space-y-24 pt-8 sm:pt-12">
+
+        <!-- HERO SECTION -->
+        <section class="relative grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex flex-wrap items-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/30 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        रोज़ाना खुला • देवरिया (उ.प्र.)
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                        रिटेल + थोक • Est. 2019
+                    </span>
+                    <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-bold">
+                        ताज़गी: 100% • वैक्स: बैन 🔥
+                    </span>
+                </div>
+
+                <h1 class="text-3xl sm:text-5xl lg:text-[3.5rem] font-black leading-[1.16] tracking-tight text-primary-theme">
+                    फल ऐसा ताज़ा कि
+                    <span class="mango-emerald-text block mt-1">मॉल वाले भी जल जाएं!</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-secondary-theme leading-relaxed max-w-xl">
+                    <strong class="text-primary-theme">RK &amp; Jaiswal Fruit and Company</strong> — बरहज रोड, सरकारी ITI कॉलेज के पास, देवरिया।
+                    देसी आम से लेकर ड्रैगन फ्रूट और एवोकाडो तक, 1 किलो फुटकर से शादी की पूरी पेटी तक —
+                    <span class="text-emerald-700 dark:text-emerald-400 font-bold">2019 से ज़ीरो बकवास, फुल असली मिठास।</span>
+                </p>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                    <a href="#fruits" class="cta-sheen px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-700 via-emerald-600 to-teal-600 dark:from-emerald-500 dark:to-amber-400 text-white dark:text-emerald-950 font-extrabold text-sm sm:text-base shadow-xl shadow-emerald-900/25 hover:scale-[1.03] active:scale-[0.98] transition-all flex items-center gap-2">
+                        <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+                        <span>WhatsApp टोकरी बनाओ</span>
+                    </a>
+                    <a th:href="'https://wa.me/' + ${shop.whatsappRaw} + '?text=' + ${'%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20RK%20%26%20Jaiswal%20Fruit%20and%20Company!%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%86%E0%A4%9C%20%E0%A4%95%E0%A4%BE%20%E0%A4%A4%E0%A4%BE%E0%A4%9C%E0%A4%BC%E0%A4%BE%20%E0%A4%AB%E0%A4%B2%20%E0%A4%B0%E0%A5%87%E0%A4%9F%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4'}" target="_blank" rel="noopener" class="px-5 py-3.5 rounded-2xl orchard-glass border-emerald-600/30 font-bold text-sm sm:text-base text-emerald-800 dark:text-emerald-300 hover:bg-emerald-500/10 flex items-center gap-2 transition-all">
+                        <i data-lucide="message-circle" class="w-5 h-5 text-emerald-600 dark:text-emerald-400"></i>
+                        <span>आज का रेट पूछो</span>
+                    </a>
+                    <a href="/owners" class="px-4 py-3.5 rounded-2xl text-sm font-bold text-amber-800 dark:text-amber-300 hover:bg-amber-500/10 flex items-center gap-1.5 transition-all">
+                        <span>राहुल &amp; अशोक से मिलें</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </a>
+                </div>
+
+                <!-- Trust Micro Metrics -->
+                <div class="grid grid-cols-3 gap-3 pt-2 max-w-lg">
+                    <div class="orchard-glass rounded-2xl p-3 text-center">
+                        <p class="font-mono font-black text-lg sm:text-2xl text-emerald-700 dark:text-emerald-400">2019</p>
+                        <p class="text-[11px] font-semibold text-muted-theme">से देवरिया में</p>
+                    </div>
+                    <div class="orchard-glass rounded-2xl p-3 text-center">
+                        <p class="font-mono font-black text-lg sm:text-2xl text-amber-600 dark:text-amber-400">6+</p>
+                        <p class="text-[11px] font-semibold text-muted-theme">शहर / ज़िले डिलीवरी</p>
+                    </div>
+                    <div class="orchard-glass rounded-2xl p-3 text-center">
+                        <p class="font-mono font-black text-lg sm:text-2xl text-rose-600 dark:text-rose-400">365</p>
+                        <p class="text-[11px] font-semibold text-muted-theme">दिन खुला (Daily)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hero Visual Card -->
+            <div class="lg:col-span-6 relative">
+                <div class="relative rounded-[2.2rem] overflow-hidden shadow-2xl shadow-emerald-950/30 border-2 border-amber-400/35 dark:border-emerald-400/25 group">
+                    <img th:src="@{/images/hero-fruits.jpg}" alt="ताज़े भारतीय और एग्जॉटिक फल — RK & Jaiswal Fruit and Company" class="w-full h-[320px] sm:h-[430px] lg:h-[480px] object-cover group-hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent"></div>
+
+                    <!-- Floating Brand Seal Top Right -->
+                    <div class="absolute top-4 right-4 bg-emerald-950/85 backdrop-blur-md border border-amber-400/40 rounded-2xl p-2 flex items-center gap-2 shadow-xl float-slow">
+                        <img th:src="@{/images/rk-logo.jpg}" alt="RK Crest" class="w-10 h-10 rounded-full object-cover">
+                        <div class="pr-2 hidden sm:block">
+                            <p class="text-[10px] font-mono font-bold text-amber-300 uppercase tracking-wider">Authentic</p>
+                            <p class="text-xs font-extrabold text-white">Hand-Picked</p>
+                        </div>
+                    </div>
+
+                    <!-- Bottom Overlay Copy -->
+                    <div class="absolute bottom-4 left-4 right-4 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+                        <div class="text-white space-y-0.5">
+                            <p class="text-[11px] font-mono uppercase tracking-widest text-amber-300 font-bold">Fresh Arrival • Daily Stock</p>
+                            <p class="text-lg sm:text-xl font-black leading-snug">देसी स्वाद भी, एग्जॉटिक स्वैग भी 🥭🐉</p>
+                            <p class="text-xs text-white/80">बरहज रोड, सरकारी ITI कॉलेज के पास, देवरिया</p>
+                        </div>
+                        <a th:href="'tel:' + ${shop.phoneRaw}" class="shrink-0 px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-lg transition-all">
+                            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+                            <span class="font-mono">6386643860</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MARQUEE RIBBON -->
+        <section class="marquee-wrap overflow-hidden rounded-2xl bg-gradient-to-r from-emerald-900 via-emerald-800 to-teal-900 text-amber-50 py-3.5 border border-amber-400/20 shadow-lg">
+            <div class="marquee-track items-center gap-8 text-xs sm:text-sm font-bold tracking-wide">
+                <span>🥭 ताज़ा आम, केला, सेब, अनार</span>
+                <span class="text-amber-400">✦</span>
+                <span>🐉 ड्रैगन फ्रूट • कीवी • एवोकाडो • ब्लूबेरी</span>
+                <span class="text-amber-400">✦</span>
+                <span>🚚 देवरिया • कसया • पडरौना • गोरखपुर • आजमगढ़ • दोहरीघाट</span>
+                <span class="text-amber-400">✦</span>
+                <span>📦 रिटेल + थोक (शादी-पार्टी बल्क पैक)</span>
+                <span class="text-amber-400">✦</span>
+                <span>🧺 प्रीमियम फ्रूट बास्केट &amp; गिफ्ट हैम्पर</span>
+                <span class="text-amber-400">✦</span>
+                <span>🥭 ताज़ा आम, केला, सेब, अनार</span>
+                <span class="text-amber-400">✦</span>
+                <span>🐉 ड्रैगन फ्रूट • कीवी • एवोकाडो • ब्लूबेरी</span>
+                <span class="text-amber-400">✦</span>
+                <span>🚚 देवरिया • कसया • पडरौना • गोरखपुर • आजमगढ़ • दोहरीघाट</span>
+                <span class="text-amber-400">✦</span>
+                <span>📦 रिटेल + थोक (शादी-पार्टी बल्क पैक)</span>
+                <span class="text-amber-400">✦</span>
+                <span>🧺 प्रीमियम फ्रूट बास्केट &amp; गिफ्ट हैम्पर</span>
+                <span class="text-amber-400">✦</span>
+            </div>
+        </section>
+
+        <!-- LIVE RATE SAVAGE NOTICE -->
+        <section class="orchard-glass rounded-3xl p-5 sm:p-7 border border-amber-500/35 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+            <div class="flex items-start gap-4">
+                <div class="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center shrink-0 text-2xl">
+                    📢
+                </div>
+                <div class="space-y-1">
+                    <div class="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+                        <span>सीधी बात, नो बकवास</span>
+                    </div>
+                    <h2 class="text-lg sm:text-xl font-black text-primary-theme">वेबसाइट पे रेट क्यों नहीं लिखा? क्योंकि हम पुराना भाव नहीं बेचते!</h2>
+                    <p class="text-sm text-secondary-theme">
+                        मंडी का भाव रोज़ बदलता है भाई। यहाँ लिस्ट बनाओ → <strong>WhatsApp पर भेजो</strong> → हम तुरंत <strong>आज का लाइव ताज़ा रेट</strong> (थोक या फुटकर) बता देंगे।
+                    </p>
+                </div>
+            </div>
+            <div class="flex flex-wrap gap-2.5 shrink-0 w-full md:w-auto">
+                <a th:href="'tel:' + ${shop.phoneRaw}" class="flex-1 md:flex-none justify-center px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-sm flex items-center gap-2 transition-all shadow-md">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span>सीधा कॉल</span>
+                </a>
+                <a th:href="'https://wa.me/' + ${shop.whatsappRaw} + '?text=' + ${'%E0%A4%AD%E0%A4%BE%E0%A4%88%2C%20%E0%A4%86%E0%A4%9C%20%E0%A4%95%E0%A4%BE%20%E0%A4%A4%E0%A4%BE%E0%A4%9C%E0%A4%BC%E0%A4%BE%20%E0%A4%AB%E0%A4%B2%20%E0%A4%B0%E0%A5%87%E0%A4%9F%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%20%E0%A4%A6%E0%A5%8B!'}" target="_blank" rel="noopener" class="flex-1 md:flex-none justify-center px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 text-white font-extrabold text-sm flex items-center gap-2 transition-all shadow-md">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp रेट</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE FRUIT CATALOG + WHATSAPP CART BUILDER -->
+        <section id="fruits" class="space-y-6 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/25 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+                        🛒 WhatsApp क्विक ऑर्डर कार्ट
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-primary-theme tracking-tight">फल चुनो, टोकरी भरो &amp; WhatsApp दबाओ!</h2>
+                    <p class="text-sm sm:text-base text-secondary-theme">रिटेल हो या थोक पेटी — अपनी लिस्ट बनाओ, रेट और डिलीवरी सीधे WhatsApp पर कन्फर्म।</p>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative w-full md:w-72">
+                    <i data-lucide="search" class="w-4 h-4 text-muted-theme absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    <input id="fruit-search" type="text" placeholder="खोजें... (आम, Kiwi, ड्रैगन, पेटी)" class="w-full pl-10 pr-4 py-2.5 rounded-xl orchard-glass text-sm text-primary-theme placeholder:text-muted-theme focus:outline-none focus:ring-2 focus:ring-emerald-500/50">
+                </div>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar">
+                <button type="button" class="fruit-filter-btn pill-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold shrink-0 cursor-pointer" data-category="all">सब कुछ ✨</button>
+                <button type="button" class="fruit-filter-btn pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold shrink-0 cursor-pointer" data-category="regular">रोज़ के फल 🍎</button>
+                <button type="button" class="fruit-filter-btn pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold shrink-0 cursor-pointer" data-category="seasonal">सीज़नल धमाका 🥭</button>
+                <button type="button" class="fruit-filter-btn pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold shrink-0 cursor-pointer" data-category="exotic">इंपोर्टेड &amp; एग्जॉटिक 🐉</button>
+                <button type="button" class="fruit-filter-btn pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold shrink-0 cursor-pointer" data-category="specialty">बास्केट / थोक / स्पेशल 🎁</button>
+            </div>
+
+            <!-- Fruit Cards Grid -->
+            <div id="fruit-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <article th:each="fruit : ${fruits}"
+                         class="fruit-card orchard-glass orchard-card tilt-card rounded-3xl p-5 flex flex-col justify-between gap-4"
+                         th:attr="data-category=${fruit.category},data-id=${fruit.id},data-name=${fruit.nameHindi + ' (' + fruit.nameEnglish + ')'},data-unit=${fruit.unitDefault},data-emoji=${fruit.emoji},data-search=${#strings.toLowerCase(fruit.nameHindi + ' ' + fruit.nameEnglish + ' ' + fruit.categoryLabel + ' ' + fruit.tagline)}">
+
+                    <div class="space-y-3">
+                        <!-- Top Row -->
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-12 h-12 rounded-2xl bg-subtle-theme border border-theme flex items-center justify-center text-3xl shrink-0" th:text="${fruit.emoji}">🍎</div>
+                                <div class="min-w-0">
+                                    <h3 class="font-extrabold text-base text-primary-theme leading-snug" th:text="${fruit.nameHindi}">सेब</h3>
+                                    <p class="text-xs font-medium text-muted-theme truncate" th:text="${fruit.nameEnglish}">Fresh Apples</p>
+                                </div>
+                            </div>
+                            <span class="shrink-0 text-[10px] font-bold px-2.5 py-1 rounded-full whitespace-nowrap"
+                                  th:classappend="${fruit.badgeColor == 'rose'} ? 'bg-rose-500/12 text-rose-700 dark:text-rose-300 border border-rose-500/25' :
+                                                  (${fruit.badgeColor == 'amber'} ? 'bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30' :
+                                                  (${fruit.badgeColor == 'purple'} ? 'bg-purple-500/12 text-purple-700 dark:text-purple-300 border border-purple-500/25' :
+                                                  (${fruit.badgeColor == 'sky'} ? 'bg-sky-500/12 text-sky-700 dark:text-sky-300 border border-sky-500/25' :
+                                                  'bg-emerald-500/12 text-emerald-800 dark:text-emerald-300 border border-emerald-500/25')))"
+                                  th:text="${fruit.badge}">टॉप</span>
+                        </div>
+
+                        <!-- Funny Tagline -->
+                        <p class="text-sm text-secondary-theme leading-relaxed" th:text="${fruit.tagline}">टैगलाइन</p>
+
+                        <!-- Pick Tip Accordion -->
+                        <button type="button" class="tip-toggle-btn w-full text-left px-3 py-2 rounded-xl bg-subtle-theme hover:bg-emerald-500/10 border border-theme text-xs font-semibold text-emerald-800 dark:text-emerald-300 flex items-center justify-between gap-2 transition-colors cursor-pointer">
+                            <span>💡 असली ताज़ा कैसे पहचानें?</span>
+                            <i data-lucide="chevron-down" class="tip-chevron w-3.5 h-3.5 transition-transform"></i>
+                        </button>
+                        <p class="tip-content hidden text-xs text-muted-theme bg-subtle-theme rounded-xl p-3 border border-theme leading-relaxed" th:text="${fruit.pickTip}">टिप</p>
+                    </div>
+
+                    <!-- Bottom Action Row -->
+                    <div class="pt-3 border-t border-theme flex items-center justify-between gap-2">
+                        <div class="text-[11px] font-semibold text-muted-theme">
+                            <span class="block text-emerald-700 dark:text-emerald-400 font-bold">लाइव रेट: कॉल/WA</span>
+                            <span>डिफ़ॉल्ट: <strong class="text-primary-theme" th:text="${fruit.unitDefault}">kg</strong></span>
+                        </div>
+                        <button type="button" class="add-to-cart-btn px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:hover:bg-emerald-400 text-white dark:text-emerald-950 text-xs font-extrabold flex items-center gap-1.5 shadow-md transition-all active:scale-95 cursor-pointer">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>टोकरी में डालो</span>
+                        </button>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Empty Search State -->
+            <div id="fruit-empty-state" class="hidden orchard-glass rounded-3xl p-8 text-center space-y-3">
+                <p class="text-4xl">🧐</p>
+                <h3 class="font-extrabold text-lg text-primary-theme">ये वाला फल लिस्ट में नहीं मिला!</h3>
+                <p class="text-sm text-secondary-theme">कोई दिक्कत नहीं भाई — जो फल चाहिए उसका नाम लिखकर सीधा WhatsApp कर दो, हम मंगा देंगे!</p>
+                <a th:href="'https://wa.me/' + ${shop.whatsappRaw} + '?text=' + ${'%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87!%20%E0%A4%95%E0%A5%8D%E0%A4%AF%E0%A4%BE%20%E0%A4%AF%E0%A5%87%20%E0%A4%AB%E0%A4%B2%20%E0%A4%AE%E0%A4%BF%E0%A4%B2%E0%A5%87%E0%A4%97%E0%A4%BE%3F'}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-700 text-white font-bold text-sm">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i>
+                    <span>WhatsApp पर पूछो</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- VISUAL SHOWCASE: EXOTIC + WHOLESALE / BASKETS -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <!-- Exotic Showcase -->
+            <div class="orchard-glass orchard-card rounded-[2rem] overflow-hidden flex flex-col">
+                <div class="relative h-64 sm:h-72 overflow-hidden">
+                    <img th:src="@{/images/exotic-fruits.jpg}" alt="Exotic Imported Fruits — Dragon Fruit, Kiwi, Avocado, Blueberries" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-amber-300 text-xs font-bold border border-white/15">✨ इंपोर्टेड &amp; एग्जॉटिक</span>
+                </div>
+                <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                    <div class="space-y-2">
+                        <h3 class="text-xl sm:text-2xl font-black text-primary-theme">अब देवरिया में भी VIP प्लेट!</h3>
+                        <p class="text-sm text-secondary-theme leading-relaxed">
+                            ड्रैगन फ्रूट, कीवी, एवोकाडो, ब्लूबेरी और स्ट्रॉबेरी — सेहत भी बढ़ेगी और प्लेट की फोटो भी इंस्टाग्राम पे आग लगाएगी। ताज़ा स्टॉक जानने के लिए पहले मैसेज कर दें।
+                        </p>
+                    </div>
+                    <a th:href="'https://wa.me/' + ${shop.whatsappRaw} + '?text=' + ${'%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87!%20%E0%A4%87%E0%A4%82%E0%A4%AA%E0%A5%8B%E0%A4%B0%E0%A5%8D%E0%A4%9F%E0%A5%87%E0%A4%A1%20%2F%20%E0%A4%8F%E0%A4%97%E0%A5%8D%E0%A4%9C%E0%A5%89%E0%A4%9F%E0%A4%BF%E0%A4%95%20%E0%A4%AB%E0%A4%B2%E0%A5%8B%E0%A4%82%20%E0%A4%95%E0%A4%BE%20%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%89%E0%A4%95%20%E0%A4%94%E0%A4%B0%20%E0%A4%B0%E0%A5%87%E0%A4%9F%20%E0%A4%AC%E0%A4%A4%E0%A4%BE%E0%A4%8F%E0%A4%82%E0%A5%A4'}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 text-white font-bold text-sm transition-all">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i>
+                        <span>एग्जॉटिक स्टॉक पूछें</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Wholesale, Baskets & Shaadi Bulk Showcase -->
+            <div class="orchard-glass orchard-card rounded-[2rem] overflow-hidden flex flex-col">
+                <div class="relative h-64 sm:h-72 overflow-hidden">
+                    <img th:src="@{/images/wholesale-baskets.jpg}" alt="Wholesale Fruit Crates & Gift Baskets" class="w-full h-full object-cover hover:scale-105 transition-transform duration-700">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent"></div>
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md text-emerald-300 text-xs font-bold border border-white/15">📦 थोक • शादी-पार्टी • गिफ्ट बास्केट</span>
+                </div>
+                <div class="p-6 space-y-4 flex-1 flex flex-col justify-between">
+                    <div class="space-y-2">
+                        <h3 class="text-xl sm:text-2xl font-black text-primary-theme">शादी हो, भंडारा हो या दुकान का थोक माल!</h3>
+                        <p class="text-sm text-secondary-theme leading-relaxed">
+                            कोई कैलकुलेटर का झंझट नहीं — बस डेट, जगह और ज़रूरत WhatsApp पर बताओ। फ्रूट बास्केट, गिफ्ट हैम्पर, ड्राई फ्रूट्स &amp; कट फ्रूट पैक के लिए भी सीधा संपर्क करें!
+                        </p>
+                    </div>
+                    <a th:href="'https://wa.me/' + ${shop.whatsappRaw} + '?text=' + ${'%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87!%20%E0%A4%AE%E0%A5%81%E0%A4%9D%E0%A5%87%20%E0%A4%B6%E0%A4%BE%E0%A4%A6%E0%A5%80%2F%E0%A4%AC%E0%A4%B2%E0%A5%8D%E0%A4%95%2F%E0%A4%97%E0%A4%BF%E0%A4%AB%E0%A5%8D%E0%A4%9F%20%E0%A4%AC%E0%A4%BE%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%87%E0%A4%9F%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%A5%E0%A5%8B%E0%A4%95%20%E0%A4%B0%E0%A5%87%E0%A4%9F%20%E0%A4%9C%E0%A4%BE%E0%A4%A8%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4'}" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-sm transition-all">
+                        <i data-lucide="package-check" class="w-4 h-4"></i>
+                        <span>थोक / शादी ऑर्डर WhatsApp करें</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEASONAL FRUIT GUIDE -->
+        <section id="seasons" class="space-y-6 scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-bold">
+                    🌿 सीज़नल फ्रूट गाइड
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-primary-theme tracking-tight">कब कौन-सा फल खाना है? सीधी देसी गाइड!</h2>
+                <p class="text-sm sm:text-base text-secondary-theme">मौसम के हिसाब से असली मीठे और ताज़े फल पहचानने के टिप्स — ताकि कोई तुमको ठग न सके।</p>
+            </div>
+
+            <!-- Season Tabs -->
+            <div class="flex flex-wrap justify-center gap-2">
+                <button th:each="season, iter : ${seasons}" type="button"
+                        th:classappend="${iter.index == 0} ? 'active' : ''"
+                        th:attr="data-season=${season.id}"
+                        class="season-tab-btn pill-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold flex items-center gap-1.5 cursor-pointer">
+                    <span th:text="${season.emoji}">☀️</span>
+                    <span th:text="${season.label}">गर्मी</span>
+                </button>
+            </div>
+
+            <!-- Season Panels -->
+            <div class="max-w-5xl mx-auto">
+                <div th:each="season, iter : ${seasons}"
+                     th:id="'season-panel-' + ${season.id}"
+                     th:classappend="${iter.index != 0} ? 'hidden' : ''"
+                     class="season-panel orchard-glass rounded-[2rem] p-6 sm:p-8 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-theme">
+                        <div class="space-y-1">
+                            <span class="text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400 uppercase" th:text="${season.emoji + ' ' + season.months}">मार्च – जून</span>
+                            <h3 class="text-xl sm:text-2xl font-black text-primary-theme" th:text="${season.heading}">लू भगाओ!</h3>
+                        </div>
+                        <p class="text-sm italic font-medium text-amber-800 dark:text-amber-300 bg-amber-500/10 border border-amber-500/25 rounded-2xl px-4 py-2.5 sm:max-w-sm" th:text="${season.funnyLine}">लाइन</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-3">
+                            <h4 class="text-sm font-extrabold text-primary-theme uppercase tracking-wide flex items-center gap-2">
+                                <i data-lucide="sparkles" class="w-4 h-4 text-amber-500"></i>
+                                <span>इस मौसम के सुपरस्टार</span>
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                <span th:each="item : ${season.bestFruits}" class="px-3.5 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-900 dark:text-emerald-200 text-xs sm:text-sm font-bold" th:text="${item}">आम</span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-3">
+                            <h4 class="text-sm font-extrabold text-primary-theme uppercase tracking-wide flex items-center gap-2">
+                                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                                <span>असली माल पहचानने के टिप्स</span>
+                            </h4>
+                            <ul class="space-y-2.5">
+                                <li th:each="tip : ${season.freshnessTips}" class="flex items-start gap-2.5 text-sm text-secondary-theme leading-relaxed">
+                                    <span class="mt-1.5 w-2 h-2 rounded-full bg-amber-500 shrink-0"></span>
+                                    <span th:text="${tip}">टिप</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FRESHNESS GUARANTEE ("RK KI SHAPATH") -->
+        <section id="guarantee" class="space-y-8 scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/25 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+                    🛡️ 100% ताज़गी गारंटी
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-primary-theme tracking-tight">RK &amp; Jaiswal की पक्की शपथ</h2>
+                <p class="text-sm sm:text-base text-secondary-theme">2019 से ग्राहक लौटकर आते हैं — क्योंकि हम फल के साथ भरोसा भी तौलते हैं।</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div th:each="pillar : ${guarantees}" class="orchard-glass orchard-card rounded-3xl p-6 space-y-3">
+                    <div class="flex items-center justify-between gap-2">
+                        <div class="w-11 h-11 rounded-2xl bg-emerald-600/12 border border-emerald-600/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+                            <i th:attr="data-lucide=${pillar.icon}" class="w-5 h-5"></i>
+                        </div>
+                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/25" th:text="${pillar.badge}">गारंटी</span>
+                    </div>
+                    <h3 class="text-base font-black text-primary-theme" th:text="${pillar.title}">शीर्षक</h3>
+                    <p class="text-xs font-bold text-emerald-700 dark:text-emerald-400" th:text="${pillar.subtitle}">सबटाइटल</p>
+                    <p class="text-sm text-secondary-theme leading-relaxed" th:text="${pillar.description}">विवरण</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SAVAGE ROAST COMPARISON: BAAKI DUNIYA vs RK & JAISWAL -->
+        <section id="roast-compare" class="reveal space-y-6 scroll-mt-24">
+            <div class="text-center max-w-2xl mx-auto space-y-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/12 border border-rose-500/25 text-rose-700 dark:text-rose-300 text-xs font-extrabold">
+                    🔥 सच बोलूँ तो बुरा मत मानना!
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-black text-primary-theme tracking-tight">बाक़ी दुनिया vs RK &amp; Jaiswal Fruit</h2>
+                <p class="text-sm sm:text-base text-secondary-theme">सीधा फ़र्क खुद देख लो भाई — हमने बस सच थोड़ा तीखा परोसा है।</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div th:each="cmp : ${comparisons}" class="orchard-glass orchard-card tilt-card rounded-3xl p-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-black text-sm text-primary-theme" th:text="${cmp.topic}">विषय</h3>
+                        <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300">VS</span>
+                    </div>
+                    <div class="rounded-2xl bg-rose-500/8 border border-rose-500/20 p-3 text-xs text-rose-800 dark:text-rose-200 leading-relaxed">
+                        <span class="font-extrabold block mb-0.5">❌ बाक़ी लोग / मॉल</span>
+                        <span th:text="${cmp.others}">others</span>
+                    </div>
+                    <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/25 p-3 text-xs text-emerald-900 dark:text-emerald-200 leading-relaxed font-semibold">
+                        <span class="font-extrabold block mb-0.5">✅ RK &amp; Jaiswal Fruit</span>
+                        <span th:text="${cmp.ours}">ours</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE "TERA ASLI FAL PERSONALITY" QUIZ -->
+        <section id="fruit-quiz" class="reveal scroll-mt-24">
+            <div class="gold-rim rounded-[2.2rem] p-6 sm:p-10 shadow-2xl space-y-6">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-extrabold">
+                            🎮 मज़ेदार 10-सेकंड गेम
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-primary-theme">तेरा असली “फल Personality” क्या है?</h2>
+                        <p class="text-sm text-secondary-theme">बस अपना मूड चुन — हम तेरी पोल खोलेंगे (और सही फल भी बताएंगे 😂)!</p>
+                    </div>
+                    <button id="quiz-reset-btn" type="button" class="hidden self-start md:self-center px-4 py-2 rounded-xl border border-theme text-xs font-bold text-secondary-theme hover:text-primary-theme hover:bg-subtle-theme cursor-pointer">
+                        ↺ फिर से खेलें
+                    </button>
+                </div>
+
+                <!-- Quiz Options -->
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                    <button type="button" data-quiz="king" class="quiz-btn orchard-glass orchard-card rounded-2xl p-4 text-left space-y-1.5 cursor-pointer hover:border-amber-500/60">
+                        <span class="text-2xl">😎</span>
+                        <p class="font-black text-sm text-primary-theme">फुल भौकाल, सबका बॉस!</p>
+                        <p class="text-xs text-muted-theme">महफ़िल में एंट्री हो तो लोग मुड़कर देखें।</p>
+                    </button>
+                    <button type="button" data-quiz="exotic" class="quiz-btn orchard-glass orchard-card rounded-2xl p-4 text-left space-y-1.5 cursor-pointer hover:border-rose-500/60">
+                        <span class="text-2xl">📸</span>
+                        <p class="font-black text-sm text-primary-theme">इंस्टा + VIP लाइफस्टाइल</p>
+                        <p class="text-xs text-muted-theme">खाऊँ कम, फोटो-स्टोरी ज़्यादा डालूँ।</p>
+                    </button>
+                    <button type="button" data-quiz="gym" class="quiz-btn orchard-glass orchard-card rounded-2xl p-4 text-left space-y-1.5 cursor-pointer hover:border-emerald-500/60">
+                        <span class="text-2xl">💪</span>
+                        <p class="font-black text-sm text-primary-theme">जिम, डाइट &amp; हेल्थ मोड</p>
+                        <p class="text-xs text-muted-theme">कल से पक्का 6 पैक बना रहा हूँ (पिछले साल से)।</p>
+                    </button>
+                    <button type="button" data-quiz="chill" class="quiz-btn orchard-glass orchard-card rounded-2xl p-4 text-left space-y-1.5 cursor-pointer hover:border-sky-500/60">
+                        <span class="text-2xl">🛌</span>
+                        <p class="font-black text-sm text-primary-theme">कूल, कम्फ़र्ट &amp; फुल चिल</p>
+                        <p class="text-xs text-muted-theme">मुझे गर्मी-टेंशन से दूर शांति चाहिए भाई।</p>
+                    </button>
+                </div>
+
+                <!-- Quiz Result Box -->
+                <div id="quiz-result" class="hidden rounded-3xl bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white p-6 sm:p-8 flex flex-col md:flex-row items-center gap-6 border border-amber-400/30">
+                    <div id="quiz-result-emoji" class="w-24 h-24 rounded-3xl bg-white/10 border border-white/20 flex items-center justify-center text-6xl shrink-0">🥭</div>
+                    <div class="flex-1 text-center md:text-left space-y-2">
+                        <p class="text-xs font-mono uppercase tracking-widest text-amber-300 font-bold">तुम्हारा ऑफ़िशियल मैच</p>
+                        <h3 id="quiz-result-title" class="text-2xl sm:text-3xl font-black text-white">दशहरी आम</h3>
+                        <p id="quiz-result-roast" class="text-sm sm:text-base text-emerald-100 leading-relaxed"></p>
+                    </div>
+                    <div class="flex flex-col gap-2 shrink-0 w-full md:w-auto">
+                        <button id="quiz-add-btn" type="button" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+                            <span>ये फल टोकरी में डालो!</span>
+                        </button>
+                        <a id="quiz-share-btn" href="#" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs flex items-center justify-center gap-2">
+                            <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                            <span>दोस्त को WA पे भेज</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FUNNY / SAVAGE "AAJ KA FAL GYAN" INTERACTIVE SECTION -->
+        <section class="reveal relative rounded-[2.2rem] overflow-hidden bg-gradient-to-br from-emerald-950 via-emerald-900 to-teal-950 text-white p-7 sm:p-12 border border-amber-400/30 shadow-2xl">
+            <div class="absolute -top-20 -right-20 w-72 h-72 rounded-full bg-amber-400/18 blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-20 -left-20 w-72 h-72 rounded-full bg-emerald-400/18 blur-3xl pointer-events-none"></div>
+
+            <div class="relative max-w-3xl mx-auto text-center space-y-6">
+                <div class="inline-flex flex-wrap items-center justify-center gap-2">
+                    <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-amber-300 text-xs font-bold">
+                        😂 थोड़ा रोस्ट, थोड़ा सच • आज का फल ज्ञान
+                    </span>
+                    <span id="gyan-counter" class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-200 text-xs font-mono font-bold" th:text="'ज्ञान #1 / ' + ${#lists.size(gyanList)}">ज्ञान #1 / 16</span>
+                </div>
+
+                <blockquote id="fal-gyan-text" class="text-xl sm:text-3xl font-black leading-snug text-amber-50 min-h-[4.5rem] flex items-center justify-center transition-opacity duration-200"
+                            th:text="${gyanList[0]}">
+                    आम देखकर डाइट तोड़ना पाप नहीं, हमारे देवरिया का पवित्र संस्कार है! 🥭
+                </blockquote>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <button id="next-gyan-btn" type="button" class="cta-sheen px-6 py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black text-sm shadow-lg active:scale-95 transition-all flex items-center gap-2 cursor-pointer">
+                        <i data-lucide="flame" class="w-4 h-4"></i>
+                        <span>एक और कड़क ज्ञान दागो!</span>
+                    </button>
+                    <a id="share-gyan-btn" href="#" target="_blank" rel="noopener" class="px-5 py-3 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm flex items-center gap-2 transition-all">
+                        <i data-lucide="share-2" class="w-4 h-4"></i>
+                        <span>दोस्त को रोस्ट करो (WA)</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- DELIVERY COVERAGE (6 CITIES / DISTRICTS) -->
+        <section id="delivery" class="space-y-8 scroll-mt-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/12 border border-sky-500/25 text-sky-800 dark:text-sky-300 text-xs font-bold">
+                        🚚 6 ज़िलों / इलाकों में डिलीवरी
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-black text-primary-theme tracking-tight">कहाँ-कहाँ पहुँचती है हमारी ताज़गी?</h2>
+                    <p class="text-sm sm:text-base text-secondary-theme">दुकान पर आइए या अपने शहर से WhatsApp कीजिए — हम ताज़ा माल पहुँचा देंगे।</p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div th:each="area : ${deliveryAreas}" class="orchard-glass orchard-card rounded-3xl p-5 space-y-3">
+                    <div class="flex items-start justify-between gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-emerald-500/12 border border-emerald-500/25 text-emerald-700 dark:text-emerald-400 flex items-center justify-center shrink-0">
+                                <i data-lucide="map-pin" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-black text-base text-primary-theme" th:text="${area.hindiName}">देवरिया</h3>
+                                <p class="text-xs font-mono text-muted-theme" th:text="${area.name}">Deoria</p>
+                            </div>
+                        </div>
+                        <span class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-emerald-500/12 text-emerald-800 dark:text-emerald-300 border border-emerald-500/25 shrink-0" th:text="${area.badge}">चालू</span>
+                    </div>
+                    <p class="text-xs font-bold text-amber-700 dark:text-amber-400" th:text="${area.districtNote}">नोट</p>
+                    <p class="text-sm text-secondary-theme leading-relaxed" th:text="${area.funnyLine}">लाइन</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT, ADDRESS, MAP & OWNERS TEASER -->
+        <section id="contact" class="grid grid-cols-1 lg:grid-cols-12 gap-6 scroll-mt-24">
+            <div class="lg:col-span-5 orchard-glass rounded-[2rem] p-6 sm:p-8 flex flex-col justify-between gap-6">
+                <div class="space-y-5">
+                    <div class="space-y-2">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/25 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+                            📍 आइए दुकान पर चाय-फल दोनों
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-black text-primary-theme">पता &amp; सीधा संपर्क</h2>
+                    </div>
+
+                    <div class="space-y-4 text-sm">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-subtle-theme border border-theme flex items-center justify-center shrink-0 text-emerald-700 dark:text-emerald-400">
+                                <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-primary-theme" th:text="${shop.hindiAddress}">बरहज रोड</p>
+                                <p class="text-xs text-muted-theme mt-0.5" th:text="${shop.address}">Barhaj Road</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-subtle-theme border border-theme flex items-center justify-center shrink-0 text-amber-600 dark:text-amber-400">
+                                <i data-lucide="clock" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-primary-theme" th:text="${shop.timings}">Daily Open</p>
+                                <p class="text-xs text-muted-theme mt-0.5">हफ्ते के सातो दिन आपकी सेवा में</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-subtle-theme border border-theme flex items-center justify-center shrink-0 text-emerald-700 dark:text-emerald-400">
+                                <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <a th:href="'tel:' + ${shop.phoneRaw}" class="font-mono font-extrabold text-base text-primary-theme hover:text-emerald-700 dark:hover:text-emerald-400" th:text="${shop.phoneDisplay}">+91 63866 43860</a>
+                                <p class="text-xs text-muted-theme mt-0.5">यही नंबर WhatsApp पर भी है</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-subtle-theme border border-theme flex items-center justify-center shrink-0 text-rose-600 dark:text-rose-400">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <a th:href="'mailto:' + ${shop.email}" class="font-mono font-bold text-primary-theme hover:text-emerald-700 dark:hover:text-emerald-400 break-all" th:text="${shop.email}">rkj9125@gmail.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-subtle-theme border border-theme flex items-center justify-center shrink-0 text-pink-600 dark:text-pink-400">
+                                <i data-lucide="instagram" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <a th:href="${shop.instagramUrl}" target="_blank" rel="noopener" class="font-bold text-primary-theme hover:text-pink-600 dark:hover:text-pink-400" th:text="${shop.instagramHandle}">@rahuljaiswal3203</a>
+                                <p class="text-xs text-muted-theme mt-0.5">ताज़ा अपडेट्स के लिए फॉलो करें</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-theme flex flex-wrap gap-2.5">
+                    <a th:href="${shop.mapsUrl}" target="_blank" rel="noopener" class="flex-1 justify-center px-4 py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition-all">
+                        <i data-lucide="navigation" class="w-4 h-4"></i>
+                        <span>Google Map खोलो</span>
+                    </a>
+                    <a href="/owners" class="flex-1 justify-center px-4 py-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/30 text-amber-800 dark:text-amber-300 font-bold text-xs sm:text-sm flex items-center gap-2 transition-all">
+                        <i data-lucide="crown" class="w-4 h-4"></i>
+                        <span>मालिकों का पेज</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Embedded Google Map -->
+            <div class="lg:col-span-7 orchard-glass rounded-[2rem] overflow-hidden min-h-[360px] flex flex-col">
+                <div class="px-5 py-3.5 border-b border-theme flex items-center justify-between gap-2">
+                    <span class="text-xs sm:text-sm font-bold text-primary-theme flex items-center gap-2">
+                        <i data-lucide="map" class="w-4 h-4 text-emerald-600 dark:text-emerald-400"></i>
+                        <span>Government ITI College, Barhaj Road, Deoria</span>
+                    </span>
+                    <a th:href="${shop.mapsUrl}" target="_blank" rel="noopener" class="text-xs font-bold text-emerald-700 dark:text-emerald-400 hover:underline shrink-0">दिशा देखें ↗</a>
+                </div>
+                <iframe th:src="${shop.mapsEmbedUrl}" title="RK & Jaiswal Fruit and Company Location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" class="w-full flex-1 min-h-[320px] border-0"></iframe>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer with Developer / Maker Credit -->
+    <footer class="max-w-7xl mx-auto px-4 sm:px-6 mt-16 pt-8 pb-6 border-t border-theme space-y-6">
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+            <div class="flex items-center gap-3">
+                <img th:src="@{/images/rk-logo.jpg}" alt="RK & Jaiswal" class="w-11 h-11 rounded-full object-cover ring-2 ring-amber-400/60 shadow-md">
+                <div>
+                    <p class="font-black text-sm text-primary-theme">RK &amp; Jaiswal Fruit and Company</p>
+                    <p class="text-xs text-muted-theme">मालिक: Rahul Jaiswal &amp; Ashok Jaiswal • Est. 2019 • देवरिया (उ.प्र.)</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-center gap-4 text-xs font-bold text-secondary-theme">
+                <a href="#fruits" class="hover:text-emerald-700 dark:hover:text-emerald-400">फल</a>
+                <a href="#roast-compare" class="hover:text-rose-600 dark:hover:text-rose-400">VS रोस्ट</a>
+                <a href="#fruit-quiz" class="hover:text-amber-600 dark:hover:text-amber-400">फल क्विज़</a>
+                <a href="#seasons" class="hover:text-emerald-700 dark:hover:text-emerald-400">सीज़न गाइड</a>
+                <a href="/owners" class="hover:text-amber-600 dark:hover:text-amber-400">हमारे मालिक</a>
+                <a th:href="${shop.instagramUrl}" target="_blank" rel="noopener" class="hover:text-pink-600 dark:hover:text-pink-400">Instagram</a>
+            </div>
+        </div>
+
+        <!-- Compact Centered Creator Credit -->
+        <div class="pt-3 border-t border-theme text-center">
+            <p class="text-[11px] sm:text-xs text-muted-theme">
+                Built by
+                <a th:href="${shop.makerLinkedin}" target="_blank" rel="noopener" class="font-bold text-emerald-700 dark:text-emerald-400 hover:underline" th:text="${shop.makerName}">Akshat Jaiswal</a>
+                <span>•</span>
+                <span th:text="${shop.makerRole}">System Architect</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Mobile Sticky Bottom Quick Action Bar -->
+    <div class="md:hidden fixed bottom-0 left-0 right-0 z-40 orchard-nav safe-bottom px-3 pt-2.5 flex items-center gap-2 border-t border-theme">
+        <a th:href="'tel:' + ${shop.phoneRaw}" class="flex-1 py-2.5 rounded-xl bg-amber-500 text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span>कॉल करें</span>
+        </a>
+        <button id="mobile-open-cart-btn" type="button" class="flex-1 py-2.5 rounded-xl bg-emerald-700 dark:bg-emerald-500 text-white dark:text-emerald-950 font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md cursor-pointer">
+            <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+            <span>टोकरी (<span id="mobile-cart-count">0</span>)</span>
+        </button>
+        <a th:href="'https://wa.me/' + ${shop.whatsappRaw} + '?text=' + ${'%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87!%20%E0%A4%AB%E0%A4%B2%20%E0%A4%91%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%B0%2F%E0%A4%B0%E0%A5%87%E0%A4%9F%20%E0%A4%AA%E0%A5%82%E0%A4%9B%E0%A4%A8%E0%A4%BE%20%E0%A4%B9%E0%A5%88%E0%A5%A4'}" target="_blank" rel="noopener" class="py-2.5 px-3.5 rounded-xl bg-emerald-950 text-emerald-300 border border-emerald-500/30 font-bold text-xs flex items-center justify-center">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+        </a>
+    </div>
+
+    <!-- SLIDE-OVER WHATSAPP ORDER CART DRAWER -->
+    <div id="cart-backdrop" class="cart-backdrop fixed inset-0 z-50 bg-black/55 backdrop-blur-sm"></div>
+    <aside id="cart-panel" aria-label="WhatsApp Order Cart" class="cart-panel fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-surface-strong border-l border-theme shadow-2xl flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-5 py-4 border-b border-theme flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 flex items-center justify-center">
+                    <i data-lucide="shopping-basket" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h2 class="font-black text-base text-primary-theme">आपकी फल टोकरी</h2>
+                    <p class="text-[11px] text-muted-theme">सीधा WhatsApp पर ऑर्डर • लाइव रेट कन्फर्म होगा</p>
+                </div>
+            </div>
+            <button id="close-cart-btn" type="button" aria-label="Close Cart" class="p-2 rounded-xl hover:bg-subtle-theme text-secondary-theme cursor-pointer">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items Scroll Area -->
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Customer Order Details & Send Button -->
+        <div class="p-5 border-t border-theme space-y-3 bg-subtle-theme">
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" class="order-type-btn pill-btn active py-2 rounded-xl text-xs font-bold cursor-pointer" data-order-type="रिटेल (घर के लिए)">रिटेल (घर)</button>
+                <button type="button" class="order-type-btn pill-btn py-2 rounded-xl text-xs font-bold cursor-pointer" data-order-type="थोक / शादी-पार्टी बल्क">थोक / बल्क</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <input id="cust-name" type="text" placeholder="आपका नाम *" class="px-3 py-2.5 rounded-xl bg-surface-strong border border-theme text-xs text-primary-theme placeholder:text-muted-theme focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                <select id="cust-city" class="px-3 py-2.5 rounded-xl bg-surface-strong border border-theme text-xs text-primary-theme focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+                    <option value="Deoria (देवरिया)">Deoria (देवरिया)</option>
+                    <option value="Kasia, Kushinagar (कसया)">Kasia, Kushinagar</option>
+                    <option value="Padrauna (पडरौना)">Padrauna (पडरौना)</option>
+                    <option value="Gorakhpur (गोरखपुर)">Gorakhpur (गोरखपुर)</option>
+                    <option value="Azamgarh (आजमगढ़)">Azamgarh (आजमगढ़)</option>
+                    <option value="Dohrighat (दोहरीघाट)">Dohrighat (दोहरीघाट)</option>
+                    <option value="दुकान से खुद लेंगे (Pickup)">दुकान से खुद लेंगे (Pickup)</option>
+                </select>
+            </div>
+
+            <input id="cust-note" type="text" placeholder="कोई खास बात? (जैसे: पके आम चाहिए / कल सुबह)" class="w-full px-3 py-2.5 rounded-xl bg-surface-strong border border-theme text-xs text-primary-theme placeholder:text-muted-theme focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
+
+            <div class="flex items-center gap-2">
+                <button id="clear-cart-btn" type="button" class="px-3.5 py-3 rounded-xl border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs font-bold hover:bg-rose-500/10 cursor-pointer">
+                    साफ़ करें
+                </button>
+                <button id="send-whatsapp-btn" type="button" class="flex-1 py-3 rounded-xl bg-gradient-to-r from-emerald-700 to-emerald-600 dark:from-emerald-500 dark:to-teal-400 text-white dark:text-emerald-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg hover:scale-[1.01] active:scale-[0.99] transition-all cursor-pointer">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                    <span>WhatsApp पर ऑर्डर भेजो</span>
+                </button>
+            </div>
+            <p class="text-[11px] text-center text-muted-theme">कोई ऑनलाइन पेमेंट नहीं — पहले लाइव रेट कन्फर्म, फिर मज़ा ही मज़ा!</p>
+        </div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div id="orchard-toast" class="toast-msg fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-emerald-950 text-amber-50 border border-amber-400/40 shadow-2xl text-xs sm:text-sm font-bold whitespace-nowrap">
+        टोकरी में जुड़ गया! 🥭
+    </div>
+
+    <!-- App Config for JS -->
+    <script th:inline="javascript">
+        window.RK_SHOP = {
+            whatsappRaw: /*[[${shop.whatsappRaw}]]*/ '916386643860',
+            brandName: /*[[${shop.brandName}]]*/ 'RK & Jaiswal Fruit and Company',
+            gyanQuotes: /*[[${gyanList}]]*/ []
+        };
+    </script>
+    <script th:src="@{/js/orchard.js}"></script>
+</body>
+</html>

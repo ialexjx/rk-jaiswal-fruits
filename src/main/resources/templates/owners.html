@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="light" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>हमारे मालिक — Rahul Jaiswal &amp; Ashok Jaiswal | RK &amp; Jaiswal Fruit and Company</title>
+    <meta name="description" content="Meet Rahul Jaiswal & Ashok Jaiswal — Founders of RK & Jaiswal Fruit and Company, Deoria (Est. 2019).">
+
+    <link rel="icon" type="image/jpeg" th:href="@{/images/rk-logo.jpg}">
+    <link rel="apple-touch-icon" th:href="@{/images/rk-logo.jpg}">
+    <meta name="theme-color" content="#065f46">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: ['class', '[data-theme="dark"]'],
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'sans-serif'],
+                        hindi: ['Noto Sans Devanagari', 'Plus Jakarta Sans', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" th:href="@{/css/orchard-glass.css}">
+</head>
+<body class="font-hindi antialiased min-h-screen pb-16">
+
+    <!-- Animated Aurora Ambient Background -->
+    <div class="aurora-bg" aria-hidden="true">
+        <div class="aurora-orb orb-1"></div>
+        <div class="aurora-orb orb-2"></div>
+        <div class="aurora-orb orb-3"></div>
+    </div>
+    <div class="grid-grain" aria-hidden="true"></div>
+
+    <!-- Top Strip -->
+    <div class="bg-emerald-900 text-amber-50 text-[11px] sm:text-xs py-2 px-3 text-center font-semibold">
+        <span>👑 2019 से भरोसे की कहानी &nbsp;•&nbsp; RK &amp; Jaiswal Fruit and Company, देवरिया</span>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-3 z-40 max-w-7xl mx-auto px-3 sm:px-6 mt-3">
+        <nav class="orchard-nav rounded-2xl sm:rounded-full px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+            <a href="/" class="flex items-center gap-2.5 min-w-0 group">
+                <img th:src="@{/images/rk-logo.jpg}" alt="RK & Jaiswal Logo" class="w-10 h-10 rounded-full object-cover ring-2 ring-amber-400/70 shadow-md shrink-0">
+                <div class="min-w-0">
+                    <p class="font-extrabold text-sm sm:text-base leading-tight text-primary-theme truncate">RK &amp; Jaiswal</p>
+                    <p class="text-[10px] sm:text-[11px] font-semibold text-emerald-700 dark:text-emerald-400 truncate">Owners &amp; Story • Est. 2019</p>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <button id="theme-toggle-btn" type="button" aria-label="Switch Theme" class="p-2 rounded-full bg-subtle-theme border border-theme text-secondary-theme hover:text-primary-theme transition-all cursor-pointer">
+                    <i data-lucide="moon" id="theme-moon-icon" class="w-4 h-4"></i>
+                    <i data-lucide="sun" id="theme-sun-icon" class="w-4 h-4 hidden"></i>
+                </button>
+                <a href="/" class="px-3.5 py-2 rounded-full bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 shadow-md transition-all">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                    <span>दुकान पर वापस</span>
+                </a>
+            </div>
+        </nav>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 space-y-16">
+
+        <!-- Hero Heading -->
+        <section class="text-center max-w-3xl mx-auto space-y-5">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-extrabold">
+                <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+                <span>FOUNDERS &amp; FAMILY LEGACY • EST. 2019</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-black text-primary-theme leading-tight tracking-tight">
+                ताज़े फलों के पीछे के
+                <span class="mango-emerald-text block mt-1">दो असली खिलाड़ी!</span>
+            </h1>
+
+            <p class="text-base sm:text-lg text-secondary-theme leading-relaxed">
+                <strong>RK &amp; Jaiswal Fruit and Company</strong> सिर्फ एक फल की दुकान नहीं — ये <strong>राहुल जायसवाल</strong> और <strong>अशोक जायसवाल</strong> के 2019 से किए गए ईमानदार काम, सीधी मंडी पकड़ और ग्राहकों के भरोसे की कहानी है।
+            </p>
+        </section>
+
+        <!-- Owners Profile Cards -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            <article th:each="owner : ${owners}" class="orchard-glass orchard-card tilt-card rounded-[2rem] overflow-hidden flex flex-col">
+                <!-- Portrait Frame (Auto-loads real photo from /images/rahul.jpg or /images/ashok.jpg; falls back cleanly to stylized placeholder) -->
+                <div class="relative h-80 sm:h-96 overflow-hidden bg-gradient-to-br" th:classappend="${owner.gradientClass}">
+                    <img th:src="${owner.photoPath}"
+                         th:alt="${owner.name}"
+                         class="owner-real-photo w-full h-full object-cover object-[50%_28%]"
+                         onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
+
+                    <!-- Stylized Fallback Placeholder (shown until real photo is added) -->
+                    <div class="owner-placeholder hidden absolute inset-0 portrait-placeholder flex flex-col items-center justify-center p-6 text-center text-white">
+                        <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white/15 backdrop-blur-md border-2 border-white/50 shadow-2xl flex items-center justify-center mb-4">
+                            <span class="text-4xl sm:text-5xl font-black tracking-tight" th:text="${owner.initials}">RJ</span>
+                        </div>
+                        <p class="text-lg font-black drop-shadow-sm" th:text="${owner.name}">Rahul Jaiswal</p>
+                        <p class="mt-1.5 text-[11px] font-mono bg-black/30 backdrop-blur-sm border border-white/25 rounded-full px-3.5 py-1">
+                            📸 असली फोटो यहाँ लगेगी (जल्द अपडेट)
+                        </p>
+                    </div>
+
+                    <!-- Top Badge -->
+                    <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-black/55 backdrop-blur-md border border-white/20 text-amber-300 text-[11px] font-mono font-bold" th:text="${owner.badge}">EST. 2019</span>
+
+                    <!-- Bottom Name Plate -->
+                    <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent p-6 pt-12">
+                        <h2 class="text-2xl sm:text-3xl font-black text-white" th:text="${owner.name}">Rahul Jaiswal</h2>
+                        <p class="text-xs sm:text-sm font-bold text-amber-300 mt-0.5" th:text="${owner.role}">को-फाउंडर</p>
+                    </div>
+                </div>
+
+                <!-- Card Body -->
+                <div class="p-6 sm:p-8 space-y-5 flex-1 flex flex-col justify-between">
+                    <div class="space-y-5">
+                        <!-- Savage Quote -->
+                        <blockquote class="rounded-2xl bg-amber-500/10 border border-amber-500/25 p-4 text-sm font-bold italic text-amber-900 dark:text-amber-200 leading-relaxed" th:text="${owner.savageQuote}">
+                            कोट्स
+                        </blockquote>
+
+                        <p class="text-sm sm:text-base text-secondary-theme leading-relaxed" th:text="${owner.bio}">बायो</p>
+
+                        <div class="space-y-2">
+                            <p class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">खास ज़िम्मेदारी &amp; ताकत</p>
+                            <ul class="space-y-2">
+                                <li th:each="item : ${owner.strengths}" class="flex items-start gap-2.5 text-sm text-primary-theme font-medium">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5"></i>
+                                    <span th:text="${item}">ताकत</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Direct Contact Actions -->
+                    <div class="pt-5 border-t border-theme flex flex-wrap gap-2.5">
+                        <a th:href="'tel:' + ${owner.phone}" class="flex-1 justify-center px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 transition-all">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            <span>कॉल करें</span>
+                        </a>
+                        <a th:href="'https://wa.me/' + ${owner.whatsapp} + '?text=' + ${'%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A5%87%20RK%20%26%20Jaiswal%20%E0%A4%9F%E0%A5%80%E0%A4%AE!%20%E0%A4%AB%E0%A4%B2%20%E0%A4%91%E0%A4%B0%E0%A5%8D%E0%A4%A1%E0%A4%B0%20%E0%A4%95%E0%A5%87%20%E0%A4%B2%E0%A4%BF%E0%A4%8F%20%E0%A4%AC%E0%A4%BE%E0%A4%A4%20%E0%A4%95%E0%A4%B0%E0%A4%A8%E0%A5%80%20%E0%A4%A5%E0%A5%80%E0%A5%A4'}" target="_blank" rel="noopener" class="flex-1 justify-center px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 dark:bg-emerald-500 dark:text-emerald-950 text-white font-bold text-xs sm:text-sm flex items-center gap-1.5 transition-all">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i>
+                            <span>WhatsApp</span>
+                        </a>
+                        <a th:href="${owner.instagram}" target="_blank" rel="noopener" aria-label="Instagram" class="px-3.5 py-2.5 rounded-xl bg-pink-500/12 hover:bg-pink-500/20 border border-pink-500/30 text-pink-600 dark:text-pink-400 font-bold text-xs flex items-center gap-1.5 transition-all">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Journey Since 2019 Timeline -->
+        <section class="orchard-glass rounded-[2rem] p-6 sm:p-10 space-y-8">
+            <div class="text-center space-y-2 max-w-2xl mx-auto">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/12 border border-emerald-500/25 text-emerald-800 dark:text-emerald-300 text-xs font-bold">
+                    🚀 हमारा सफर
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-black text-primary-theme">2019 से आज तक — एक ही उसूल, ताज़गी फुल!</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="rounded-2xl bg-subtle-theme border border-theme p-5 space-y-2">
+                    <span class="font-mono font-black text-2xl text-amber-600 dark:text-amber-400">2019</span>
+                    <h3 class="font-black text-base text-primary-theme">बरहज रोड से शुरुआत</h3>
+                    <p class="text-sm text-secondary-theme leading-relaxed">सरकारी ITI कॉलेज के पास एक छोटे पर पक्के भरोसे के साथ शुरू हुई RK &amp; Jaiswal Fruit and Company।</p>
+                </div>
+                <div class="rounded-2xl bg-subtle-theme border border-theme p-5 space-y-2">
+                    <span class="font-mono font-black text-2xl text-emerald-700 dark:text-emerald-400">विस्तार</span>
+                    <h3 class="font-black text-base text-primary-theme">रिटेल से थोक &amp; एग्जॉटिक तक</h3>
+                    <p class="text-sm text-secondary-theme leading-relaxed">आम-सेब से आगे बढ़कर शादी-पार्टी की थोक सप्लाई और ड्रैगन फ्रूट, कीवी, एवोकाडो, ब्लूबेरी तक पहुँचे।</p>
+                </div>
+                <div class="rounded-2xl bg-subtle-theme border border-theme p-5 space-y-2">
+                    <span class="font-mono font-black text-2xl text-rose-600 dark:text-rose-400">आज</span>
+                    <h3 class="font-black text-base text-primary-theme">6 ज़िलों में डिलीवरी &amp; ऑनलाइन टोकरी</h3>
+                    <p class="text-sm text-secondary-theme leading-relaxed">देवरिया, कसया (कुशीनगर), पडरौना, गोरखपुर, आजमगढ़ और दोहरीघाट तक भरोसेमंद सप्लाई जारी है!</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="rounded-[2rem] bg-gradient-to-r from-emerald-900 to-teal-900 text-white p-7 sm:p-10 flex flex-col md:flex-row items-center justify-between gap-6 border border-amber-400/25 shadow-2xl">
+            <div class="space-y-1 text-center md:text-left">
+                <h2 class="text-xl sm:text-2xl font-black">आज कुछ ताज़ा मंगाने का मूड है?</h2>
+                <p class="text-sm text-amber-100/90">वापस दुकान पेज पर जाओ, टोकरी भरो और सीधा WhatsApp पर भेजो!</p>
+            </div>
+            <div class="flex flex-wrap justify-center gap-3 shrink-0">
+                <a href="/#fruits" class="px-6 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-emerald-950 font-black text-sm flex items-center gap-2 transition-all">
+                    <i data-lucide="shopping-basket" class="w-4 h-4"></i>
+                    <span>फल चुनें</span>
+                </a>
+                <a th:href="'tel:' + ${shop.phoneRaw}" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-sm flex items-center gap-2 transition-all">
+                    <i data-lucide="phone-call" class="w-4 h-4"></i>
+                    <span class="font-mono">6386643860</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer with Developer Credit -->
+    <footer class="max-w-6xl mx-auto px-4 sm:px-6 mt-14 pt-6 border-t border-theme space-y-5">
+        <div class="text-center text-xs text-muted-theme">
+            <p class="font-bold text-primary-theme">RK &amp; Jaiswal Fruit and Company • Est. 2019</p>
+            <p class="mt-1">Barhaj Road, Near Government ITI College, Deoria (U.P.) • Daily Open • +91 63866 43860</p>
+        </div>
+
+        <div class="pt-3 border-t border-theme text-center">
+            <p class="text-[11px] sm:text-xs text-muted-theme">
+                Built by
+                <a th:href="${shop.makerLinkedin}" target="_blank" rel="noopener" class="font-bold text-emerald-700 dark:text-emerald-400 hover:underline" th:text="${shop.makerName}">Akshat Jaiswal</a>
+                <span>•</span>
+                <span th:text="${shop.makerRole}">System Architect</span>
+            </p>
+        </div>
+    </footer>
+
+    <script th:src="@{/js/orchard.js}"></script>
+</body>
+</html>
