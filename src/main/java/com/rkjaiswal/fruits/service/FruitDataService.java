@@ -71,7 +71,7 @@ public class FruitDataService {
                 Map.of(
                         "topic", "शादी-पार्टी थोक",
                         "others", "डिलीवरी के नाम पर मेहमानों के आने के बाद फोन स्विच ऑफ 📵",
-                        "ours", "6 ज़िलों में टाइम पर पेटी पहुँचाते हैं — वरमाला से पहले फ्रूट काउंटर सेट! 🚚"
+                        "ours", "UP व बिहार के 19 शहरों में टाइम पर पेटी पहुँचाते हैं — वरमाला से पहले फ्रूट काउंटर सेट! 🚚"
                 )
         );
     }
@@ -541,6 +541,97 @@ public class FruitDataService {
                         .districtNote("थोक सप्लाई • दुकान & बल्क")
                         .badge("डिलीवरी चालू")
                         .funnyLine("नदी पार हो या इस पार — दोहरीघाट में भी ताज़गी एकदम दमदार!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Barhalganj")
+                        .hindiName("बड़हलगंज")
+                        .districtNote("गोरखपुर रूट • थोक सप्लाई")
+                        .badge("डिलीवरी चालू")
+                        .funnyLine("बड़हलगंज की मंडी और शादियों में अब देवरिया से सीधा ताज़ा माल!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Salempur")
+                        .hindiName("सलेमपुर")
+                        .districtNote("देवरिया • थोक सप्लाई")
+                        .badge("तेज़ रूट")
+                        .funnyLine("सलेमपुर वालों को तो बस एक कॉल मारना है — गाड़ी तैयार मिलती है!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Barhaj")
+                        .hindiName("बरहज")
+                        .districtNote("देवरिया • बरहज रोड सीधा लिंक")
+                        .badge("तेज़ रूट")
+                        .funnyLine("अपना तो रोड ही बरहज रोड है भाई — यहाँ डिलीवरी रॉकेट से तेज़!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Rudrapur")
+                        .hindiName("रुद्रपुर")
+                        .districtNote("देवरिया • थोक सप्लाई")
+                        .badge("तेज़ रूट")
+                        .funnyLine("रुद्रपुर के हर दुकानदार और आयोजन के लिए ताज़ी पेटियाँ हमेशा तैयार!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Gauri Bazar")
+                        .hindiName("गौरी बाजार")
+                        .districtNote("देवरिया • थोक सप्लाई")
+                        .badge("तेज़ रूट")
+                        .funnyLine("गौरी बाजार में भी अब प्रीमियम सेब, आम और एग्जॉटिक का सीधा सप्लाई!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Chauri Chaura")
+                        .hindiName("चौरी चौरा")
+                        .districtNote("गोरखपुर रूट • थोक सप्लाई")
+                        .badge("डिलीवरी चालू")
+                        .funnyLine("चौरी चौरा के व्यापारियों का भरोसा — ताज़ा माल, सीधा भाव!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Tamkuhi Raj")
+                        .hindiName("तमकुही राज")
+                        .districtNote("कुशीनगर • थोक सप्लाई")
+                        .badge("डिलीवरी चालू")
+                        .funnyLine("तमकुही तक टाइम पर डिस्पैच — गुणवत्ता से ज़रा भी समझौता नहीं!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Fazilnagar")
+                        .hindiName("फाजिलनगर")
+                        .districtNote("कुशीनगर • थोक सप्लाई")
+                        .badge("डिलीवरी चालू")
+                        .funnyLine("फाजिलनगर मंडी के लिए रोज़ाना भरोसेमंद थोक फल सप्लाई!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Siwan (Bihar)")
+                        .hindiName("सीवान (बिहार)")
+                        .districtNote("बिहार रूट • थोक & बल्क")
+                        .badge("बिहार स्पेशल")
+                        .funnyLine("UP हो या बिहार — सीवान में भी अब हमारी ताज़ी पेटियों का ही राज़ है!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Mairwa (Bihar)")
+                        .hindiName("मैरवा (बिहार)")
+                        .districtNote("सीवान बॉर्डर • थोक सप्लाई")
+                        .badge("तेज़ बिहार रूट")
+                        .funnyLine("बॉर्डर के उस पार मैरवा तक भी बिना रुके पहुँचता है ताज़ा स्टॉक!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Chhapra (Bihar)")
+                        .hindiName("छपरा (बिहार)")
+                        .districtNote("सारण, बिहार • थोक & बल्क")
+                        .badge("बिहार स्पेशल")
+                        .funnyLine("छपरा तक सीधी थोक सप्लाई — पेटी खुलते ही क्वालिटी खुद बोलेगी!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Gopalganj (Bihar)")
+                        .hindiName("गोपालगंज (बिहार)")
+                        .districtNote("बिहार रूट • थोक & बल्क")
+                        .badge("बिहार स्पेशल")
+                        .funnyLine("गोपालगंज के व्यापारियों के लिए बेस्ट थोक रेट और पक्का माल!")
+                        .build(),
+                DeliveryArea.builder()
+                        .name("Malmaliya (Bihar)")
+                        .hindiName("मलमलिया (बिहार)")
+                        .districtNote("सीवान, बिहार • थोक सप्लाई")
+                        .badge("बिहार स्पेशल")
+                        .funnyLine("मलमलिया तक टाइमली डिस्पैच — बस WhatsApp पर लिस्ट भेजें!")
                         .build()
         );
     }
@@ -618,7 +709,7 @@ public class FruitDataService {
                         .strengths(List.of(
                                 "थोक & इंस्टेंट WhatsApp ऑर्डर मैनेजमेंट",
                                 "इंपोर्टेड & एग्जॉटिक फलों की खास सोर्सिंग",
-                                "6 जिलों में डिलीवरी और ग्राहक संतुष्टि",
+                                "UP व बिहार के 19 शहरों में डिलीवरी और ग्राहक संतुष्टि",
                                 "शादी-पार्टी और गिफ्ट बास्केट कस्टमाइज़ेशन"
                         ))
                         .build()

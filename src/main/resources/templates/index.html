@@ -10,7 +10,7 @@
     <link rel="icon" type="image/jpeg" th:href="@{/images/rk-logo.jpg}">
     <link rel="apple-touch-icon" th:href="@{/images/rk-logo.jpg}">
     <meta property="og:title" content="RK Fruit and Company & Jaiswal Fruit and Company — देवरिया (274001)">
-    <meta property="og:description" content="केवल थोक विक्रेता • सीज़नल व एग्जॉटिक फल • देवरिया, कसया, पडरौना, गोरखपुर, आजमगढ़, दोहरीघाट में डिलीवरी। मासिक बंदी: 15 व 30/31 तारीख।">
+    <meta property="og:description" content="केवल थोक विक्रेता • सीज़नल व एग्जॉटिक फल • UP व बिहार के 19 शहरों में डिलीवरी (देवरिया, गोरखपुर, सलेमपुर, बरहज, सीवान, छपरा, गोपालगंज व अन्य)। मासिक बंदी: 15 व 30/31 तारीख।">
     <meta property="og:image" th:content="@{/images/hero-fruits.jpg}">
     <meta name="theme-color" content="#065f46">
 
@@ -165,8 +165,8 @@
                         <p class="text-[11px] font-semibold text-muted-theme">से देवरिया में</p>
                     </div>
                     <div class="orchard-glass rounded-2xl p-3 text-center">
-                        <p class="font-mono font-black text-lg sm:text-2xl text-amber-600 dark:text-amber-400">6+</p>
-                        <p class="text-[11px] font-semibold text-muted-theme">शहर / ज़िले डिलीवरी</p>
+                        <p class="font-mono font-black text-lg sm:text-2xl text-amber-600 dark:text-amber-400">19+</p>
+                        <p class="text-[11px] font-semibold text-muted-theme">UP &amp; बिहार शहर</p>
                     </div>
                     <div class="orchard-glass rounded-2xl p-3 text-center">
                         <p class="font-mono font-black text-base sm:text-xl text-rose-600 dark:text-rose-400">15 &amp; 30/31</p>
@@ -213,7 +213,7 @@
                 <span class="text-amber-400">✦</span>
                 <span>🐉 ड्रैगन फ्रूट • कीवी • एवोकाडो • ब्लूबेरी</span>
                 <span class="text-amber-400">✦</span>
-                <span>🚚 देवरिया • कसया • पडरौना • गोरखपुर • आजमगढ़ • दोहरीघाट</span>
+                <span>🚚 UP &amp; बिहार (19 शहर): देवरिया • सलेमपुर • बरहज • रुद्रपुर • बड़हलगंज • गोरखपुर • कसया • सीवान • मैरवा • छपरा • गोपालगंज • मलमलिया</span>
                 <span class="text-amber-400">✦</span>
                 <span>📦 केवल थोक विक्रेता (दुकान • मंडी • शादी-पार्टी बल्क)</span>
                 <span class="text-amber-400">✦</span>
@@ -223,7 +223,7 @@
                 <span class="text-amber-400">✦</span>
                 <span>🐉 ड्रैगन फ्रूट • कीवी • एवोकाडो • ब्लूबेरी</span>
                 <span class="text-amber-400">✦</span>
-                <span>🚚 देवरिया • कसया • पडरौना • गोरखपुर • आजमगढ़ • दोहरीघाट</span>
+                <span>🚚 UP &amp; बिहार (19 शहर): देवरिया • सलेमपुर • बरहज • रुद्रपुर • बड़हलगंज • गोरखपुर • कसया • सीवान • मैरवा • छपरा • गोपालगंज • मलमलिया</span>
                 <span class="text-amber-400">✦</span>
                 <span>📦 केवल थोक विक्रेता (दुकान • मंडी • शादी-पार्टी बल्क)</span>
                 <span class="text-amber-400">✦</span>
@@ -608,14 +608,14 @@
             <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
                 <div class="space-y-2">
                     <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/12 border border-sky-500/25 text-sky-800 dark:text-sky-300 text-xs font-bold">
-                        🚚 6 ज़िलों / इलाकों में डिलीवरी
+                        🚚 19 शहरों / इलाकों में थोक डिलीवरी (UP &amp; बिहार)
                     </span>
                     <h2 class="text-2xl sm:text-4xl font-black text-primary-theme tracking-tight">कहाँ-कहाँ पहुँचती है हमारी ताज़गी?</h2>
-                    <p class="text-sm sm:text-base text-secondary-theme">दुकान पर आइए या अपने शहर से WhatsApp कीजिए — हम ताज़ा माल पहुँचा देंगे।</p>
+                    <p class="text-sm sm:text-base text-secondary-theme">दुकान पर आइए या UP व बिहार के अपने शहर से WhatsApp कीजिए — ताज़ा थोक माल टाइम पर पहुँचा देंगे।</p>
                 </div>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                 <div th:each="area : ${deliveryAreas}" class="orchard-glass orchard-card rounded-3xl p-5 space-y-3">
                     <div class="flex items-start justify-between gap-2">
                         <div class="flex items-center gap-3">
@@ -805,12 +805,29 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <input id="cust-name" type="text" placeholder="आपका नाम *" class="px-3 py-2.5 rounded-xl bg-surface-strong border border-theme text-xs text-primary-theme placeholder:text-muted-theme focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
                 <select id="cust-city" class="px-3 py-2.5 rounded-xl bg-surface-strong border border-theme text-xs text-primary-theme focus:outline-none focus:ring-2 focus:ring-emerald-500/40">
-                    <option value="Deoria (देवरिया)">Deoria (देवरिया)</option>
-                    <option value="Kasia, Kushinagar (कसया)">Kasia, Kushinagar</option>
-                    <option value="Padrauna (पडरौना)">Padrauna (पडरौना)</option>
-                    <option value="Gorakhpur (गोरखपुर)">Gorakhpur (गोरखपुर)</option>
-                    <option value="Azamgarh (आजमगढ़)">Azamgarh (आजमगढ़)</option>
-                    <option value="Dohrighat (दोहरीघाट)">Dohrighat (दोहरीघाट)</option>
+                    <optgroup label="उत्तर प्रदेश (UP)">
+                        <option value="Deoria (देवरिया)">Deoria (देवरिया)</option>
+                        <option value="Salempur (सलेमपुर)">Salempur (सलेमपुर)</option>
+                        <option value="Barhaj (बरहज)">Barhaj (बरहज)</option>
+                        <option value="Rudrapur (रुद्रपुर)">Rudrapur (रुद्रपुर)</option>
+                        <option value="Gauri Bazar (गौरी बाजार)">Gauri Bazar (गौरी बाजार)</option>
+                        <option value="Gorakhpur (गोरखपुर)">Gorakhpur (गोरखपुर)</option>
+                        <option value="Barhalganj (बड़हलगंज)">Barhalganj (बड़हलगंज)</option>
+                        <option value="Chauri Chaura (चौरी चौरा)">Chauri Chaura (चौरी चौरा)</option>
+                        <option value="Kasia, Kushinagar (कसया)">Kasia, Kushinagar (कसया)</option>
+                        <option value="Padrauna (पडरौना)">Padrauna (पडरौना)</option>
+                        <option value="Tamkuhi Raj (तमकुही राज)">Tamkuhi Raj (तमकुही राज)</option>
+                        <option value="Fazilnagar (फाजिलनगर)">Fazilnagar (फाजिलनगर)</option>
+                        <option value="Azamgarh (आजमगढ़)">Azamgarh (आजमगढ़)</option>
+                        <option value="Dohrighat (दोहरीघाट)">Dohrighat (दोहरीघाट)</option>
+                    </optgroup>
+                    <optgroup label="बिहार (Bihar)">
+                        <option value="Siwan (सीवान)">Siwan (सीवान)</option>
+                        <option value="Mairwa (मैरवा)">Mairwa (मैरवा)</option>
+                        <option value="Chhapra (छपरा)">Chhapra (छपरा)</option>
+                        <option value="Gopalganj (गोपालगंज)">Gopalganj (गोपालगंज)</option>
+                        <option value="Malmaliya (मलमलिया)">Malmaliya (मलमलिया)</option>
+                    </optgroup>
                     <option value="दुकान से खुद लेंगे (Pickup)">दुकान से खुद लेंगे (Pickup)</option>
                 </select>
             </div>
