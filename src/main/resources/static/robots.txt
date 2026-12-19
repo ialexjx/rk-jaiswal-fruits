@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rk-jaiswal-fruits.onrender.com/sitemap.xml

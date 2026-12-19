@@ -48,8 +48,20 @@ class RkJaiswalFruitsApplicationTests {
                 .andExpect(content().string(containsString("Ashok Jaiswal Ji")))
                 .andExpect(content().string(containsString("Rahul Jaiswal Ji")))
                 .andExpect(content().string(containsString("Akshat Jaiswal")))
+                .andExpect(content().string(containsString("website-qr.png")))
                 .andExpect(content().string(containsString("274001")))
                 .andExpect(content().string(containsString("2019")));
+    }
+
+    @Test
+    void seoFilesAreServed() throws Exception {
+        mockMvc.perform(get("/robots.txt"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("sitemap.xml")));
+
+        mockMvc.perform(get("/sitemap.xml"))
+                .andExpect(status().isOk())
+                .andExpect(content().string(containsString("rk-jaiswal-fruits.onrender.com")));
     }
 
     @Test
