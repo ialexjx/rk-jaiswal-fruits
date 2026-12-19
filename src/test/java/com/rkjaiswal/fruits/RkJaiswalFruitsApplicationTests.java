@@ -23,11 +23,15 @@ class RkJaiswalFruitsApplicationTests {
     void homePageLoadsWithBrandAndDetails() throws Exception {
         mockMvc.perform(get("/"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("RK &amp; Jaiswal")))
+                .andExpect(content().string(containsString("RK Fruit and Company")))
+                .andExpect(content().string(containsString("Jaiswal Fruit and Company")))
+                .andExpect(content().string(containsString("274001")))
                 .andExpect(content().string(containsString("6386643860")))
                 .andExpect(content().string(containsString("Barhaj Road")))
                 .andExpect(content().string(containsString("Gorakhpur")))
                 .andExpect(content().string(containsString("Azamgarh")))
+                .andExpect(content().string(containsString("CA सेब")))
+                .andExpect(content().string(containsString("रतलाम अमरूद")))
                 .andExpect(content().string(containsString("Akshat Jaiswal")))
                 .andExpect(content().string(containsString("roast-compare")))
                 .andExpect(content().string(containsString("fruit-quiz")));
@@ -37,9 +41,10 @@ class RkJaiswalFruitsApplicationTests {
     void ownersPageLoadsBothOwners() throws Exception {
         mockMvc.perform(get("/owners"))
                 .andExpect(status().isOk())
-                .andExpect(content().string(containsString("Rahul Jaiswal")))
-                .andExpect(content().string(containsString("Ashok Jaiswal")))
+                .andExpect(content().string(containsString("Ashok Jaiswal Ji")))
+                .andExpect(content().string(containsString("Rahul Jaiswal Ji")))
                 .andExpect(content().string(containsString("Akshat Jaiswal")))
+                .andExpect(content().string(containsString("274001")))
                 .andExpect(content().string(containsString("2019")));
     }
 

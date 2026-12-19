@@ -1,5 +1,5 @@
 /**
- * RK & Jaiswal Fruit and Company — Interactive Frontend Pro Script
+ * RK Fruit and Company & Jaiswal Fruit and Company — Interactive Frontend Pro Script
  * Powers: Theme Switcher, Pop Sound FX, 3D Card Tilt + Spotlight,
  * Emoji Confetti Burst, Scroll Reveal, Fruit Filter & Search,
  * Pick Tips, Seasonal Guide Tabs, Fruit Personality Quiz,
@@ -8,7 +8,7 @@
 document.addEventListener('DOMContentLoaded', () => {
     const shopCfg = window.RK_SHOP || {
         whatsappRaw: '916386643860',
-        brandName: 'RK & Jaiswal Fruit and Company',
+        brandName: 'RK Fruit and Company & Jaiswal Fruit and Company',
         gyanQuotes: []
     };
 
@@ -60,7 +60,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     let cart = loadCart();
-    let orderType = 'रिटेल (घर के लिए)';
+    let orderType = 'थोक (दुकान / मंडी)';
     let toastTimer = null;
     let toastCounter = 0;
     let soundOn = false;
@@ -338,7 +338,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 titleEl.textContent = res.title;
                 roastEl.textContent = res.roast;
 
-                const shareMsg = `मेरा फल Personality निकला: ${res.title}\n${res.roast}\n\nतू भी चेक कर — RK & Jaiswal Fruit and Company, देवरिया! 🍎\nWhatsApp: +91 63866 43860`;
+                const shareMsg = `मेरा फल Personality निकला: ${res.title}\n${res.roast}\n\nतू भी चेक कर — RK Fruit and Company & Jaiswal Fruit and Company, देवरिया (274001)! 🍎\nWhatsApp: +91 63866 43860`;
                 if (shareBtn) shareBtn.href = `https://wa.me/?text=${encodeURIComponent(shareMsg)}`;
 
                 options.classList.add('hidden');
@@ -384,7 +384,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         function updateShareLink(quote) {
             if (!shareBtn) return;
-            const msg = `${quote}\n\n— RK & Jaiswal Fruit and Company, देवरिया (Est. 2019)\nताज़े फल के लिए WhatsApp: +91 63866 43860`;
+            const msg = `${quote}\n\n— RK Fruit and Company & Jaiswal Fruit and Company, देवरिया - 274001 (Est. 2019)\nथोक ऑर्डर के लिए WhatsApp: +91 63866 43860`;
             shareBtn.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
         }
 
@@ -532,7 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
             btn.addEventListener('click', () => {
                 orderTypeBtns.forEach(b => b.classList.remove('active'));
                 btn.classList.add('active');
-                orderType = btn.getAttribute('data-order-type') || 'रिटेल (घर के लिए)';
+                orderType = btn.getAttribute('data-order-type') || 'थोक (दुकान / मंडी)';
             });
         });
 

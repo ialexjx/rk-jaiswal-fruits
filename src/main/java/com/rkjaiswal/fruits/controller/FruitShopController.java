@@ -69,8 +69,8 @@ public class FruitShopController {
     public ResponseEntity<Map<String, Object>> health() {
         return ResponseEntity.ok(Map.of(
                 "status", "FRESH_AND_OPEN",
-                "shop", "RK & Jaiswal Fruit and Company",
-                "city", "Deoria, Uttar Pradesh",
+                "shop", "RK Fruit and Company & Jaiswal Fruit and Company",
+                "city", "Deoria, Uttar Pradesh - 274001",
                 "since", 2019,
                 "javaVersion", System.getProperty("java.version")
         ));

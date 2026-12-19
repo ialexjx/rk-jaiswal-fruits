@@ -15,23 +15,24 @@ public class FruitDataService {
 
     public Map<String, String> getShopInfo() {
         return Map.ofEntries(
-                Map.entry("brandName", "RK & Jaiswal Fruit and Company"),
-                Map.entry("shortName", "RK & Jaiswal"),
-                Map.entry("hindiBrand", "आर.के. एंड जायसवाल फ्रूट एंड कंपनी"),
-                Map.entry("tagline", "2019 से देवरिया का सबसे ताज़ा भरोसा — थोक हो या फुटकर, फल ऐसा कि दिल खुश हो जाए!"),
+                Map.entry("brandName", "RK Fruit and Company & Jaiswal Fruit and Company"),
+                Map.entry("shortName", "RK & Jaiswal Fruit Co."),
+                Map.entry("hindiBrand", "आर.के. फ्रूट एंड कंपनी एंड जायसवाल फ्रूट एंड कंपनी"),
+                Map.entry("tagline", "2019 से देवरिया के भरोसेमंद थोक फल विक्रेता — ताज़गी ऐसी कि मंडी वाले भी सलाम करें!"),
                 Map.entry("establishedYear", "2019"),
-                Map.entry("ownersLine", "Rahul Jaiswal & Ashok Jaiswal"),
-                Map.entry("address", "Barhaj Road, Near Government ITI College, Deoria, Uttar Pradesh"),
-                Map.entry("hindiAddress", "बरहज रोड, सरकारी ITI कॉलेज के पास, देवरिया (उ.प्र.)"),
-                Map.entry("timings", "Daily Open • रोज़ाना खुला (कोई छुट्टी नहीं)"),
+                Map.entry("ownersLine", "Ashok Jaiswal Ji & Rahul Jaiswal Ji"),
+                Map.entry("address", "Barhaj Road, Near Government ITI College, Deoria, Uttar Pradesh - 274001"),
+                Map.entry("hindiAddress", "बरहज रोड, सरकारी ITI कॉलेज के पास, देवरिया (उ.प्र.) - 274001"),
+                Map.entry("timings", "मासिक बंदी: हर महीने की 15 और 30/31 तारीख"),
+                Map.entry("pincode", "274001"),
                 Map.entry("phoneDisplay", "+91 63866 43860"),
                 Map.entry("phoneRaw", "6386643860"),
                 Map.entry("whatsappRaw", "916386643860"),
                 Map.entry("email", "rkj9125@gmail.com"),
                 Map.entry("instagramUrl", "https://www.instagram.com/rahuljaiswal3203?dmpr=emp1YXcwczY1ZjAy"),
                 Map.entry("instagramHandle", "@rahuljaiswal3203"),
-                Map.entry("mapsUrl", "https://www.google.com/maps/search/?api=1&query=Government+ITI+College+Barhaj+Road+Deoria+Uttar+Pradesh"),
-                Map.entry("mapsEmbedUrl", "https://maps.google.com/maps?q=Government%20ITI%20College%20Barhaj%20Road%20Deoria%20Uttar%20Pradesh&t=&z=15&ie=UTF8&iwloc=&output=embed"),
+                Map.entry("mapsUrl", "https://www.google.com/maps/search/?api=1&query=Government+ITI+College+Barhaj+Road+Deoria+Uttar+Pradesh+274001"),
+                Map.entry("mapsEmbedUrl", "https://maps.google.com/maps?q=Government%20ITI%20College%20Barhaj%20Road%20Deoria%20Uttar%20Pradesh%20274001&t=&z=15&ie=UTF8&iwloc=&output=embed"),
                 // Creator / Developer Credit
                 Map.entry("makerName", "Akshat Jaiswal"),
                 Map.entry("makerRole", "System Architect"),
@@ -63,9 +64,9 @@ public class FruitDataService {
                         "ours", "ड्रैगन फ्रूट, कीवी, एवोकाडो, ब्लूबेरी — देवरिया में ही फुल VIP प्लेट! 🐉"
                 ),
                 Map.of(
-                        "topic", "छुट्टी & बहाने",
-                        "others", "“आज मंगल है बंद है, कल धूप ज़्यादा है...” 😴",
-                        "ours", "365 दिन खुला! सुबह से शाम — ताज़गी कभी आलस नहीं करती! 🔥"
+                        "topic", "मासिक बंदी & टाइमिंग",
+                        "others", "“आज मंगल है बंद है, कल मूड नहीं है, परसों धूप ज़्यादा है...” 😴",
+                        "ours", "सीधा नियम: सिर्फ़ हर महीने की 15 और 30/31 को मासिक बंदी — बाक़ी हर दिन थोक सप्लाई फुल चालू! 🔥"
                 ),
                 Map.of(
                         "topic", "शादी-पार्टी थोक",
@@ -80,8 +81,8 @@ public class FruitDataService {
                 // Regular & Daily Favorites
                 FruitItem.builder()
                         .id("seb")
-                        .nameHindi("कश्मीरी / शिमला सेब")
-                        .nameEnglish("Fresh Apples")
+                        .nameHindi("कश्मीरी / शिमला / CA सेब")
+                        .nameEnglish("Fresh & CA Apples")
                         .emoji("🍎")
                         .category("regular")
                         .categoryLabel("रोज़ के ताज़े फल")
@@ -170,8 +171,8 @@ public class FruitDataService {
                         .build(),
                 FruitItem.builder()
                         .id("amrood")
-                        .nameHindi("देसी अमरूद")
-                        .nameEnglish("Fresh Guava")
+                        .nameHindi("देसी / रतलाम अमरूद")
+                        .nameEnglish("Fresh & Ratlam Guava")
                         .emoji("🍐")
                         .category("seasonal")
                         .categoryLabel("सीज़नल धमाका")
@@ -457,7 +458,7 @@ public class FruitDataService {
                         .heading("रज़ाई में सेहत वाला स्वैग!")
                         .funnyLine("ठंड में विटामिन-C और लाल-लाल स्ट्रॉबेरी — स्किन भी ग्लो करेगी और जुकाम भी दूर भागेगा!")
                         .accentColor("emerald")
-                        .bestFruits(List.of("कश्मीरी सेब", "संतरा & मौसमी", "देसी अमरूद", "काला & हरा अंगूर", "शरीफा (सीताफल)", "स्ट्रॉबेरी"))
+                        .bestFruits(List.of("कश्मीरी / CA सेब", "संतरा & मौसमी", "देसी / रतलाम अमरूद", "काला & हरा अंगूर", "शरीफा (सीताफल)", "स्ट्रॉबेरी"))
                         .freshnessTips(List.of(
                                 "संतरा/मौसमी जितना भारी होगा, जूस उतना ही ज़्यादा निकलेगा — हल्के फलों से बचो।",
                                 "सर्दियों में मीठे अमरूद की पहचान है हल्की पीली-हरी चमक और तीखी खुशबू।",
@@ -469,10 +470,10 @@ public class FruitDataService {
                         .label("बारहमासी")
                         .months("पूरे 12 महीने")
                         .emoji("🌿")
-                        .heading("साल के 365 दिन — नो छुट्टी, फुल फ्रेशनेस!")
-                        .funnyLine("चाहे जनवरी हो या जून, RK & Jaiswal पे ये ऑल-राउंडर हमेशा तैयार मिलते हैं।")
+                        .heading("पूरे 12 महीने — पक्की थोक सप्लाई, फुल फ्रेशनेस!")
+                        .funnyLine("चाहे जनवरी हो या जून, RK Fruit and Company & Jaiswal Fruit and Company पे ये ऑल-राउंडर हमेशा तैयार मिलते हैं। (मासिक बंदी: 15 व 30/31)")
                         .accentColor("emerald")
-                        .bestFruits(List.of("कश्मीरी / शिमला सेब", "ताज़ा केला", "रसीला भगवा अनार", "पका पपीता", "चीकू & अनानास"))
+                        .bestFruits(List.of("कश्मीरी / शिमला / CA सेब", "ताज़ा केला", "रसीला भगवा अनार", "पका पपीता", "चीकू & अनानास"))
                         .freshnessTips(List.of(
                                 "केले हमेशा ताज़ी डंठल वाले लें — घर पे आराम से 3-4 दिन चलते हैं।",
                                 "अनार चुनते वक्त चमक नहीं, वजन और हल्का चौकोर आकार देखो।",
@@ -509,21 +510,21 @@ public class FruitDataService {
                 DeliveryArea.builder()
                         .name("Kasia (Kushinagar)")
                         .hindiName("कसया (कुशीनगर)")
-                        .districtNote("रिटेल & थोक सप्लाई")
+                        .districtNote("थोक सप्लाई • दुकान & बल्क")
                         .badge("डिलीवरी चालू")
                         .funnyLine("कसया तक फ्रेश माल बिना थके पहुँचता है — बस WhatsApp पे लिस्ट फेंको।")
                         .build(),
                 DeliveryArea.builder()
                         .name("Padrauna")
                         .hindiName("पडरौना")
-                        .districtNote("रिटेल & थोक सप्लाई")
+                        .districtNote("थोक सप्लाई • दुकान & बल्क")
                         .badge("डिलीवरी चालू")
                         .funnyLine("पडरौना की शादियों में भी अब देवरिया वाली प्रीमियम फ्रेशनेस की चर्चा है!")
                         .build(),
                 DeliveryArea.builder()
                         .name("Gorakhpur")
                         .hindiName("गोरखपुर")
-                        .districtNote("रिटेल, बल्क & एग्जॉटिक")
+                        .districtNote("थोक, बल्क & एग्जॉटिक")
                         .badge("पॉपुलर रूट")
                         .funnyLine("गोरखपुर वालों, मॉल में दोगुना पैसा क्यों फूँकना जब असली ताज़गी यहाँ तैयार है?")
                         .build(),
@@ -537,7 +538,7 @@ public class FruitDataService {
                 DeliveryArea.builder()
                         .name("Dohrighat")
                         .hindiName("दोहरीघाट")
-                        .districtNote("रिटेल & थोक सप्लाई")
+                        .districtNote("थोक सप्लाई • दुकान & बल्क")
                         .badge("डिलीवरी चालू")
                         .funnyLine("नदी पार हो या इस पार — दोहरीघाट में भी ताज़गी एकदम दमदार!")
                         .build()
@@ -558,7 +559,7 @@ public class FruitDataService {
                         .subtitle("तराजू में चालाकी नहीं, 2019 से भरोसे का खेल")
                         .icon("scale")
                         .badge("जीरो झोल")
-                        .description("थोक हो या 1 किलो फुटकर — जो तोला है वही मिलेगा। न ऊपर-नीचे का खेल, न छिपा हुआ चार्ज।")
+                        .description("सिर्फ़ थोक विक्रेता — जो पेटी और वजन बोला गया है वही मिलेगा। न ऊपर-नीचे का खेल, न छिपा हुआ चार्ज।")
                         .build(),
                 GuaranteePillar.builder()
                         .title("नेचुरल पकावट & सेफ स्टॉक")
@@ -580,34 +581,13 @@ public class FruitDataService {
     public List<OwnerProfile> getOwners() {
         return List.of(
                 OwnerProfile.builder()
-                        .id("rahul")
-                        .name("Rahul Jaiswal")
-                        .role("को-फाउंडर & फ्रंटलाइन बॉस")
-                        .badge("EST. 2019 • DEORIA")
-                        .initials("RJ")
-                        .photoPath("/images/rahul.jpg")
-                        .bio("2019 से देवरिया में ताज़े फलों का नया स्टैंडर्ड सेट करने वाले राहुल जायसवाल — खुद कस्टमर डीलिंग, WhatsApp ऑर्डर, एग्जॉटिक स्टॉक और डिलीवरी कोऑर्डिनेशन की कमान संभालते हैं। इनका सीधा रूल है: 'ग्राहक खुश होकर दोबारा आए, तभी असली कमाई है!'")
-                        .savageQuote("“एक बार हमारे यहाँ का फल चख लो भाई, फिर बाकी दुकान पे सिर्फ मोल-भाव करने जाओगे — खरीदने तो यहीं आओगे!”")
-                        .specialty("कस्टमर रिलेशन्स, एग्जॉटिक फ्रूट्स, WhatsApp & डिजिटल ऑर्डर")
-                        .phone("6386643860")
-                        .whatsapp("916386643860")
-                        .instagram("https://www.instagram.com/rahuljaiswal3203?dmpr=emp1YXcwczY1ZjAy")
-                        .gradientClass("from-emerald-600 via-teal-600 to-amber-500")
-                        .strengths(List.of(
-                                "रिटेल & इंस्टेंट WhatsApp ऑर्डर मैनेजमेंट",
-                                "इंपोर्टेड & एग्जॉटिक फलों की खास सोर्सिंग",
-                                "6 जिलों में डिलीवरी और ग्राहक संतुष्टि",
-                                "शादी-पार्टी और गिफ्ट बास्केट कस्टमाइज़ेशन"
-                        ))
-                        .build(),
-                OwnerProfile.builder()
                         .id("ashok")
-                        .name("Ashok Jaiswal")
+                        .name("Ashok Jaiswal Ji")
                         .role("को-फाउंडर & थोक / मंडी पिलर")
                         .badge("EXPERIENCE & TRUST")
                         .initials("AJ")
                         .photoPath("/images/ashok.jpg")
-                        .bio("RK & Jaiswal Fruit and Company की असली नींव — अशोक जायसवाल मंडी से सीधी खरीद, क्वालिटी ग्रेडिंग, थोक सप्लाई और भरोसेमंद व्यापारी नेटवर्क को संभालते हैं। पेटी खुलने से पहले ही बता देते हैं कि कौन-सा माल राजा है और कौन-सा बस दिखावा!")
+                        .bio("RK Fruit and Company & Jaiswal Fruit and Company की असली नींव — अशोक जी मंडी से सीधी खरीद, क्वालिटी ग्रेडिंग, थोक सप्लाई और भरोसेमंद व्यापारी नेटवर्क को संभालते हैं। पेटी खुलने से पहले ही बता देते हैं कि कौन-सा माल राजा है और कौन-सा बस दिखावा!")
                         .savageQuote("“फल की चमक देखकर मत ठगाओ — वजन, खुशबू और भरोसा देखकर खरीदो। 2019 से यही हमारी पहचान है।”")
                         .specialty("होलसेल / थोक सप्लाई, मंडी सोर्सिंग, क्वालिटी ग्रेडिंग")
                         .phone("6386643860")
@@ -619,6 +599,27 @@ public class FruitDataService {
                                 "शादी, त्यौहार और दुकानदारों के लिए थोक पेटियाँ",
                                 "कड़क क्वालिटी चेक — बिना दाग-धब्बे का स्टॉक",
                                 "पक्का हिसाब, समय पर डिस्पैच और लंबा रिश्ता"
+                        ))
+                        .build(),
+                OwnerProfile.builder()
+                        .id("rahul")
+                        .name("Rahul Jaiswal Ji")
+                        .role("को-फाउंडर & फ्रंटलाइन बॉस")
+                        .badge("EST. 2019 • DEORIA")
+                        .initials("RJ")
+                        .photoPath("/images/rahul.jpg")
+                        .bio("2019 से देवरिया में ताज़े फलों की थोक सप्लाई का नया स्टैंडर्ड सेट करने वाले राहुल जी — खुद व्यापारी डीलिंग, WhatsApp ऑर्डर, एग्जॉटिक स्टॉक और डिलीवरी कोऑर्डिनेशन की कमान संभालते हैं। इनका सीधा रूल है: 'ग्राहक खुश होकर दोबारा आए, तभी असली कमाई है!'")
+                        .savageQuote("“एक बार हमारे यहाँ का फल चख लो भाई, फिर बाकी दुकान पे सिर्फ मोल-भाव करने जाओगे — खरीदने तो यहीं आओगे!”")
+                        .specialty("थोक व्यापारी रिलेशन्स, एग्जॉटिक फ्रूट्स, WhatsApp & बल्क ऑर्डर")
+                        .phone("6386643860")
+                        .whatsapp("916386643860")
+                        .instagram("https://www.instagram.com/rahuljaiswal3203?dmpr=emp1YXcwczY1ZjAy")
+                        .gradientClass("from-emerald-600 via-teal-600 to-amber-500")
+                        .strengths(List.of(
+                                "थोक & इंस्टेंट WhatsApp ऑर्डर मैनेजमेंट",
+                                "इंपोर्टेड & एग्जॉटिक फलों की खास सोर्सिंग",
+                                "6 जिलों में डिलीवरी और ग्राहक संतुष्टि",
+                                "शादी-पार्टी और गिफ्ट बास्केट कस्टमाइज़ेशन"
                         ))
                         .build()
         );
